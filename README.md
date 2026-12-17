@@ -48,3 +48,7 @@ La commande vérifie le verrou, le style, le typage strict, les tests, les impor
 ## Essayer Kubernetes
 
 Avec Docker, k3d et kubectl, `uv run python scripts/local.py up` construit et teste les deux images sur K3s. Ouvrez [Prisme sur le port 8080](http://127.0.0.1:8080/). La commande `uv run python scripts/local.py down` supprime le cluster de ce dossier. Consultez le [guide de déploiement](docs/architecture/deploiement.md) pour les prérequis, les ports et les limites.
+
+## Licence
+
+Prisme est distribué sous [licence MIT](LICENSE).
