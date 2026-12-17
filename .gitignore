@@ -1,0 +1,36 @@
+# Build outputs, environments and editor state
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+node_modules/
+*.tsbuildinfo
+.vite/
+.idea/
+.vscode/
+.DS_Store
+*.log
+playwright-report/
+test-results/
+
+# Local inputs and machine-specific state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.kubeconfig
+.local/
+CLAUDE.local.md
+AGENTS.override.md
+.claude/settings.local.json
+.claude/worktrees/
+.claude/agent-memory*/
+.codex/

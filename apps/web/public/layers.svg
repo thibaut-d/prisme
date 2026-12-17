@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="400" viewBox="0 0 520 400" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F5EFFF"/><stop offset="1" stop-color="#BDA3F9"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2=".5">
+      <stop stop-color="#AE92EF"/><stop offset=".55" stop-color="#8464CF"/><stop offset="1" stop-color="#553698"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="0" y1="0" x2=".95" y2="1">
+      <stop stop-color="#CBB6FF"/><stop offset="1" stop-color="#7957CA"/>
+    </linearGradient>
+    <linearGradient id="light" x1=".7" y1="0" x2=".3" y2=".9">
+      <stop stop-color="#FFF8FE"/><stop offset="1" stop-color="#CAA3F4"/>
+    </linearGradient>
+    <linearGradient id="shade" x1=".1" y1=".1" x2=".8" y2="1">
+      <stop stop-color="#9B75E6"/><stop offset="1" stop-color="#4F308B"/>
+    </linearGradient>
+    <path id="tile" d="M88 240 244 160Q260 152 276 160L432 240Q447 248 432 256L276 336Q260 344 244 336L88 256Q73 248 88 240Z"/>
+    <path id="edge" d="M80.5 248V260Q80.5 264 88 268L244 348Q260 356 276 348L432 268Q439.5 264 439.5 260V248L260 335Z"/>
+    <path id="star" d="M0-15Q1-1 13 0Q1 1 0 15Q-1 1-13 0Q-1-1 0-15Z"/>
+    <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0L48 24M48 0 0 24" stroke="#FFF" stroke-opacity=".4" stroke-width=".8"/>
+    </pattern>
+  </defs>
+  <g stroke="#BCA8DC" stroke-width="1" stroke-dasharray="4 5">
+    <path d="M27 285 477 54M42 54 493 285M260 23V392M81 134V289M439 133V297"/>
+  </g>
+  <use href="#tile" transform="translate(0 37)" fill="#BDA3F9" opacity=".18"/>
+  <use href="#edge" fill="#6042A3"/>
+  <use href="#tile" fill="url(#base)" stroke="#B198EF"/>
+  <use href="#tile" fill="url(#grid)" />
+  <g transform="translate(0 -53)">
+    <use href="#edge" fill="#A285E3"/>
+    <use href="#tile" fill="url(#glass)" stroke="#8257CE" stroke-width="1"/>
+    <use href="#tile" fill="url(#grid)" />
+  </g>
+  <g transform="translate(0 -106)">
+    <use href="#edge" fill="#C5AEFB"/>
+    <use href="#tile" fill="url(#glass)" stroke="#A890DA"/>
+    <use href="#tile" fill="url(#grid)" />
+  </g>
+  <path d="m151 151 105 63 108-62-104-34Z" fill="#9971D4" opacity=".3"/>
+  <path d="M260 22 161 148 260 195Z" fill="url(#light)"/>
+  <path d="M260 22 359 148 260 195Z" fill="url(#shade)"/>
+  <path d="M260 22 219 127 161 148Z" fill="url(#facet)"/>
+  <path d="m219 127 41 68-99-47Z" fill="#B28DE7"/>
+  <path d="m260 22 40 104 59 22Z" fill="#AC85F4" opacity=".65"/>
+  <path d="m260 195 40-69 59 22Z" fill="#6846B0"/>
+  <path d="M260 22V195M161 148 260 195 359 148" stroke="#FFF" stroke-width="1.5" opacity=".9"/>
+  <g fill="#8A66CD">
+    <use href="#star" x="125" y="62"/>
+    <use href="#star" transform="translate(460 193) scale(.8)"/>
+    <circle cx="76" cy="205" r="3"/>
+    <circle cx="421" cy="83" r="4"/>
+    <circle cx="110" cy="319" r="4"/>
+  </g>
+  <g fill="#B49BE7">
+    <use href="#star" transform="translate(381 311) scale(1.1)"/>
+    <use href="#star" transform="translate(78 94) scale(.5)"/>
+    <circle cx="362" cy="47" r="3"/>
+    <circle cx="144" cy="334" r="2"/>
+  </g>
+</svg>

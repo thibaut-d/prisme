@@ -1,0 +1,16 @@
+# Calculer une moyenne
+
+**Comportement livré dans l’exemple**
+
+Une personne saisit une courte série de mesures exprimées dans la même unité pour connaître sa moyenne. Le calcul ne stocke aucune série et ne convertit aucune unité.
+
+| Action | Résultat attendu | Preuve |
+| --- | --- | --- |
+| Saisir `1 2 4,5` puis calculer | La vue affiche 2,5 et trois valeurs | [Test HTTP](../../apps/api/tests/test_api.py) et essai réel du [README](../../README.md) |
+| Modifier la série après calcul | Le résultat précédent disparaît | [Test du formulaire](../../apps/web/src/Example.test.tsx) |
+| Soumettre un tableau vide ou un booléen à l’API | Réponse 422 sans copie des valeurs reçues | [Requêtes invalides](../../apps/api/tests/test_api.py) |
+| Additionner 10²⁰, 1 et −10²⁰ | La moyenne reste proche de 1/3 | [Référence rationnelle](../../packages/science/tests/test_mean.py) |
+
+Le champ autorise les espaces et les retours à la ligne comme séparateurs. La virgule est un séparateur décimal. Le bouton indique le calcul en cours. Une panne réseau et une saisie invalide ont des messages distincts.
+
+La [bibliothèque](../architecture/python.md) contrôle les bornes puis utilise une sommation compensée. Son [contrat HTTP](../architecture/http.md) est partagé avec le navigateur. Les limites de taille correspondent à un traitement interactif en mémoire. Pour des volumes supérieurs, revoir la stratégie de calcul et les tests avant d’augmenter les bornes.

@@ -1,0 +1,13 @@
+[project]
+name = "prisme-api"
+version = "0.1.0"
+description = "HTTP interface for Prisme"
+requires-python = ">=3.13"
+dependencies = ["fastapi>=0.120,<1", "pydantic>=2.12,<3", "prisme-science", "uvicorn>=0.35,<1"]
+
+[tool.uv.sources]
+prisme-science = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12"]
+build-backend = "uv_build"

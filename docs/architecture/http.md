@@ -1,0 +1,30 @@
+# Contrat HTTP
+
+[FastAPI](../../apps/api/src/prisme_api/main.py) expose les modèles de [science](../../packages/science/src/prisme_science/_mean.py). Le navigateur utilise [openapi-fetch](../../apps/web/src/api/mean.ts) avec des [types générés](../../apps/web/src/api/schema.d.ts). L’API interactive est sous `/api/docs`.
+
+| Requête | Résultat attendu |
+| --- | --- |
+| `GET /api/health` | 200 et `{"status":"ok"}` |
+| `POST /api/mean` avec `{"values":[1,2,4.5]}` | 200 et `{"count":3,"mean":2.5}` |
+| Tableau vide, booléen, texte, valeur hors plage ou champ supplémentaire | 422 et une liste `detail` contenant le chemin, le type et le message d’erreur |
+
+La taille maximale de la série est de 1 000 mesures. Chaque valeur doit être finie et comprise entre −10¹⁰⁰ et 10¹⁰⁰. Ces bornes évitent un dépassement de capacité lors de la somme. Limiter aussi la taille des corps HTTP et la fréquence des appels avant une exposition publique.
+
+## Modifier le contrat
+
+Changer le modèle ou le point d’entrée puis exécuter ces commandes. Vérifier le diff du [schéma](../../contracts/openapi.json), les bornes, les champs obligatoires, les erreurs et les consommateurs.
+
+```sh
+uv run python scripts/openapi.py
+npm --prefix apps/web run generate:api
+uv run --locked python scripts/check.py
+```
+
+Le contrôle de cohérence détecte un dérivé obsolète. Il ne garantit pas la rétrocompatibilité d’un changement intentionnel. Pour une rupture, conserver une période de transition ou versionner le point d’entrée et tester l’ancien client.
+
+## Passer à un serveur Go ou Rust
+
+1. Figer les requêtes du tableau dans des tests HTTP lancés contre une URL configurable. Couvrir les entrées invalides, les champs inattendus, la précision et la réponse de santé.
+2. Choisir un propriétaire unique du schéma. Avec une approche par contrat, conserver le JSON comme source et générer les modèles du serveur, par exemple avec oapi-codegen en Go. En Rust, utiliser par exemple Axum et Serde, vérifier explicitement les bornes et les champs inconnus.
+3. Garder le calcul en Python si ses bibliothèques le justifient. Une commande de traitement par lots convient à un besoin asynchrone. Un service interne demande de définir délais, indisponibilité et observabilité. Pour un calcul simple, un portage validé contre la référence peut suffire.
+4. Comparer les tests des deux serveurs, remplacer l’image derrière le même Service et adapter la génération en CI. Retirer le serveur initial et ses déclarations uv quand il ne reste plus de consommateur. Conserver les types React générés et le test réel à travers le proxy.
