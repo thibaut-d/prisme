@@ -1,15 +1,20 @@
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { Alert, Button, Paper, TextField, Typography } from '@mui/material'
-import { calculateMean } from './api/mean'
+import { calculateMean, seriesLimits } from './api/mean'
+
+const { minItems, maxItems, items: { minimum, maximum } } = seriesLimits
+const lengths = [minItems, maxItems].map(n => n.toLocaleString('fr-FR')).join(' à ')
+const range = [minimum, maximum].join(' et ').replaceAll('e+', 'e').replace('-', '−')
 
 function parseValues(text: string) {
   const parts = text.trim().split(/\s+/)
-  if (parts.length > 1000 || parts.some(part => !/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(part))) {
+  if (parts.length < minItems || parts.length > maxItems) return null
+  if (parts.some(part => !/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(part))) {
     return null
   }
   const numbers = parts.map(part => Number(part.replace(',', '.')))
-  return numbers.every(n => Math.abs(n) <= 1e100) ? numbers : null
+  return numbers.every(n => n >= minimum && n <= maximum) ? numbers : null
 }
 
 const format = new Intl.NumberFormat('fr-FR', { maximumSignificantDigits: 12 })
@@ -46,7 +51,7 @@ export function Example() {
             }}
             error={invalid}
             helperText={invalid
-              ? 'Saisissez 1 à 1 000 nombres entre −1e100 et 1e100, séparés par des espaces.'
+              ? `Saisissez ${lengths} nombres entre ${range}, séparés par des espaces.`
               : 'Séparez les nombres par des espaces. Utilisez une virgule ou un point pour les décimales.'}
           />
           <Button type="submit" variant="contained" disabled={mean.isPending}>

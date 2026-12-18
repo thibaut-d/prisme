@@ -16,6 +16,12 @@ Le workspace uv utilise un verrou commun et des distributions indépendantes. To
 4. Le motif `packages/*` assure la découverte. Lancer `uv lock`, `uv sync --locked --all-packages`, puis `uv run pytest tests/test_workspace.py -s`. Vérifier que le nom est présent. Exécuter `uv run python scripts/isolated.py` et la suite de contrôles commune.
 5. Pour retirer l’exemple, supprimer le dossier `packages/hello` après vérification des consommateurs, actualiser la présente page, le guide de prise en main et la compétence de création, puis régénérer le verrou et vérifier.
 
+## Portée des contrôles
+
+La [vérification commune](../../scripts/check.py) lance une seule suite Python. Pour la rejouer seule, utiliser `uv run --locked python -m pytest -p scripts.member_tests`. Le [contrôle de collecte](../../scripts/member_tests.py) indique pour chaque distribution du verrou combien de tests de son dossier `tests/` ont été retenus après sélection et combien ont été exécutés. Une suite absente, entièrement ignorée ou composée uniquement d’échecs attendus fait échouer la vérification. Les tests transversaux de la racine restent distincts. Pour un travail ciblé, utiliser simplement `uv run pytest packages/science` ou le dossier concerné.
+
+Après un déplacement, vérifier les chemins `testpaths` de pytest et `files` de mypy dans [la configuration](../../pyproject.toml). Le test du workspace vérifie que chaque membre se trouve sous une racine d’analyse de mypy. Examiner séparément toute exclusion de fichiers et toute dérogation au typage strict.
+
 ## Limites d’import
 
 Une application peut dépendre de bibliothèques. Aucune distribution ne dépend d’une application. Les bibliothèques peuvent composer leurs API publiques sans cycle. FastAPI et Uvicorn restent dans l’application. Un nouveau client externe appartient à un adaptateur distinct du calcul.

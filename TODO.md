@@ -6,4 +6,12 @@ Ce fichier oriente vers les changements ouverts. Lors du premier usage, remplace
 | --- | --- | --- |
 | À faire | [Adapter le modèle](todo/adapter.md) | Le premier parcours propre au projet fonctionne de bout en bout. |
 
-Pour travailler à plusieurs, indiquer le responsable et les fichiers concernés dans la fiche ou l’issue. Séparer les espaces de travail si des changements indépendants avancent en parallèle. En cas de blocage, laisser la dernière preuve, la raison et la prochaine action. Une fois la tâche terminée, reporter les décisions et comportements durables dans les documents appropriés et retirer la ligne. L’historique Git garde la trace du changement.
+## Reprendre un sujet
+
+Ouvrir la dernière preuve citée dans la fiche et vérifier ce qui a changé depuis. Avant de relancer une opération coûteuse, préciser quelle incertitude elle résoudrait. En cas d’interruption, laisser le résultat acquis, le blocage éventuel et la prochaine action.
+
+## Travailler à plusieurs
+
+Si deux personnes ou agents peuvent prendre le même sujet, convenir d’un seul endroit visible par tous pour l’attribution. Une issue partagée peut porter le responsable et les fichiers concernés. Dans ce cas, la fiche pointe vers l’issue. Une branche locale seule ne rend pas la prise de tâche visible.
+
+Isoler les modifications et les ressources de test. Après fusion, vérifier que les tâches déplacées apparaissent une seule fois et que les décisions restent accessibles. Quand le critère de sortie est démontré, conserver la preuve dans la revue ou la spécification et retirer la ligne de cet index.

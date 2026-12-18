@@ -10,6 +10,22 @@
 
 La taille maximale de la série est de 1 000 mesures. Chaque valeur doit être finie et comprise entre −10¹⁰⁰ et 10¹⁰⁰. Ces bornes évitent un dépassement de capacité lors de la somme. Limiter aussi la taille des corps HTTP et la fréquence des appels avant une exposition publique.
 
+## Rejouer les échanges de la version 0.1.0
+
+Les [cas HTTP](../../apps/api/tests/test_api.py) fixent les attentes des clients indépendamment des modèles Python et des types générés. Ils vérifient les statuts, les champs, les bornes, la précision du calcul et la confidentialité des erreurs. Par défaut, pytest appelle l’application FastAPI en mémoire.
+
+```sh
+uv run --locked pytest apps/api/tests/test_api.py
+```
+
+Pour vérifier un serveur déjà démarré, indiquer son adresse dans la même commande. Utiliser le port du serveur local ou celui du proxy à vérifier.
+
+```sh
+uv run --locked pytest apps/api/tests/test_api.py --prisme-url=http://127.0.0.1:8000
+```
+
+La [configuration de test](../../apps/api/tests/conftest.py) accepte uniquement `http://127.0.0.1:<port>`, ignore les proxys d’environnement et ne suit aucune redirection. Si le serveur choisi est arrêté, le test échoue.
+
 ## Modifier le contrat
 
 Changer le modèle ou le point d’entrée puis exécuter ces commandes. Vérifier le diff du [schéma](../../contracts/openapi.json), les bornes, les champs obligatoires, les erreurs et les consommateurs.
@@ -20,11 +36,11 @@ npm --prefix apps/web run generate:api
 uv run --locked python scripts/check.py
 ```
 
-Le contrôle de cohérence détecte un dérivé obsolète. Il ne garantit pas la rétrocompatibilité d’un changement intentionnel. Pour une rupture, conserver une période de transition ou versionner le point d’entrée et tester l’ancien client.
+Le [contrôle OpenAPI](../../tests/test_contract.py) détecte un schéma obsolète et protège les identifiants `health` et `computeMean`. Conserver les cas HTTP des clients encore pris en charge lors de la régénération. Pour une rupture, prévoir une période de transition ou versionner le point d’entrée. Documenter quel client a migré avant de retirer ses cas.
 
 ## Passer à un serveur Go ou Rust
 
-1. Figer les requêtes du tableau dans des tests HTTP lancés contre une URL configurable. Couvrir les entrées invalides, les champs inattendus, la précision et la réponse de santé.
+1. Rejouer les mêmes cas HTTP contre le serveur actuel puis le candidat avec `--prisme-url`. Comparer les résultats avant la bascule.
 2. Choisir un propriétaire unique du schéma. Avec une approche par contrat, conserver le JSON comme source et générer les modèles du serveur, par exemple avec oapi-codegen en Go. En Rust, utiliser par exemple Axum et Serde, vérifier explicitement les bornes et les champs inconnus.
 3. Garder le calcul en Python si ses bibliothèques le justifient. Une commande de traitement par lots convient à un besoin asynchrone. Un service interne demande de définir délais, indisponibilité et observabilité. Pour un calcul simple, un portage validé contre la référence peut suffire.
 4. Comparer les tests des deux serveurs, remplacer l’image derrière le même Service et adapter la génération en CI. Retirer le serveur initial et ses déclarations uv quand il ne reste plus de consommateur. Conserver les types React générés et le test réel à travers le proxy.

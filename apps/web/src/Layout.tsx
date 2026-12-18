@@ -46,7 +46,12 @@ export function Layout() {
             <IconButton onClick={() => { setOpen(true) }} aria-label="Ouvrir le menu" aria-expanded={open}>
               <MenuRounded />
             </IconButton>
-            <Drawer anchor="right" open={open} onClose={() => { setOpen(false) }}>
+            <Drawer
+              anchor="right"
+              open={open}
+              onClose={() => { setOpen(false) }}
+              slotProps={{ paper: { 'aria-label': 'Menu principal' } }}
+            >
               <div className="menu">
                 <IconButton aria-label="Fermer le menu" onClick={() => { setOpen(false) }}>
                   <CloseRounded />

@@ -23,7 +23,7 @@ def main() -> None:
     run("ruff", "check", ".")
     run("ruff", "format", "--check", ".")
     run("mypy")
-    run(sys.executable, "-m", "pytest")
+    run(sys.executable, "-m", "pytest", "-p", "scripts.member_tests")
     run(sys.executable, "scripts/isolated.py")
     with TemporaryDirectory() as temp:
         output = Path(temp) / "schema.d.ts"

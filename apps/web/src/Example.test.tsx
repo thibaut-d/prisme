@@ -1,20 +1,46 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import { Example } from './Example'
+import { seriesLimits } from './api/mean'
 
 function setup() {
+  const client = new QueryClient()
   render(
-    <QueryClientProvider client={new QueryClient()}>
+    <QueryClientProvider client={client}>
       <Example />
     </QueryClientProvider>,
   )
   const user = userEvent.setup()
   const input = screen.getByRole('textbox', { name: 'Série de nombres' })
   const submit = screen.getByRole('button', { name: 'Calculer' })
-  return { user, input, submit }
+  return { client, user, input, submit }
 }
+
+test('accepte les bornes publiées par l’API et refuse une valeur de trop', async () => {
+  const path = resolve(import.meta.dirname, '../../../contracts/openapi.json')
+  const schema: unknown = JSON.parse(readFileSync(path, 'utf8'))
+  expect(schema).toMatchObject({
+    components: { schemas: { MeanRequest: { properties: { values: seriesLimits } } } },
+  })
+
+  const { maxItems, items } = seriesLimits
+  const values = [items.minimum, items.maximum, ...Array<number>(maxItems - 2).fill(0)]
+  const post = vi.fn().mockResolvedValue(Response.json({ count: maxItems, mean: 0 }))
+  vi.stubGlobal('fetch', post)
+  const { user, input, submit } = setup()
+  await user.clear(input)
+  await user.paste(values.join(' '))
+  await user.click(submit)
+  await screen.findByText(`${String(maxItems)} valeurs`)
+  await user.type(input, ' 0')
+  await user.click(submit)
+  expect(input.getAttribute('aria-invalid')).toBe('true')
+  expect(post).toHaveBeenCalledTimes(1)
+})
 
 test('accepte les décimales françaises et efface le résultat après modification', async () => {
   const post = vi.fn<(request: Request) => Promise<Response>>()
@@ -38,7 +64,7 @@ test('accepte les décimales françaises et efface le résultat après modificat
   expect(screen.queryByText('3,25')).toBeNull()
 })
 
-test.each(['', 'abc', '1e101', '1 2,3,4'])('bloque une série invalide "%s"', async text => {
+test.each(['', 'abc', '1e101', '-1e101', '1 2,3,4'])('bloque une série invalide "%s"', async text => {
   const post = vi.fn()
   vi.stubGlobal('fetch', post)
   const { user, input, submit } = setup()
@@ -48,6 +74,27 @@ test.each(['', 'abc', '1e101', '1 2,3,4'])('bloque une série invalide "%s"', as
 
   expect(input.getAttribute('aria-invalid')).toBe('true')
   expect(post).not.toHaveBeenCalled()
+})
+
+test('ignore le résultat tardif de la saisie précédente', async () => {
+  let release: (() => void) | undefined
+  const previous = new Promise<Response>(resolve => {
+    release = () => { resolve(Response.json({ count: 4, mean: 5 })) }
+  })
+  const post = vi.fn().mockReturnValueOnce(previous).mockResolvedValueOnce(Response.json({ count: 1, mean: 8 }))
+  vi.stubGlobal('fetch', post)
+  const { client, user, input, submit } = setup()
+  await user.click(submit)
+  expect(submit.hasAttribute('disabled')).toBe(true)
+  await user.clear(input)
+  await user.type(input, '8')
+  await user.click(submit)
+  await screen.findByText('1 valeur')
+
+  release?.()
+  await waitFor(() => { expect(client.isMutating()).toBe(0) })
+  screen.getByText('1 valeur')
+  expect(screen.queryByText('4 valeurs')).toBeNull()
 })
 
 test('distingue la validation côté serveur et une panne de connexion', async () => {

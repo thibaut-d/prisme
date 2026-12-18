@@ -2,8 +2,10 @@
 
 Démarrer les deux serveurs du [guide](../../README.md). Utiliser une grande fenêtre et une largeur de téléphone. Refaire le parcours sur le site compilé si le thème ou les ressources ont changé.
 
+Depuis la racine, lancer `npm --prefix apps/web test`. Le [test du formulaire](../../apps/web/src/Example.test.tsx) compare les bornes du client au [contrat OpenAPI](../../contracts/openapi.json) et vérifie deux réponses reçues dans le désordre. Le [test de navigation](../../apps/web/src/router.test.tsx) compare les destinations du tiroir et de la barre principale. Le navigateur reste nécessaire pour contrôler l’affichage à chaque largeur.
+
 - Rejoindre la documentation au clavier, ouvrir un chapitre puis recharger son URL. Essayer une adresse inconnue et revenir à l’accueil.
-- Vérifier le menu mobile, la visibilité du focus et le contraste des deux thèmes. Recharger après le changement de thème.
+- Sur téléphone, vérifier que le menu s’ouvre et que tous les liens restent atteignables. Observer le focus à la fermeture et le contraste des deux thèmes. Recharger après le changement de thème.
 - Calculer une série à virgule décimale, changer la saisie et vérifier que le résultat disparaît. Essayer une entrée vide et une valeur hors limites.
 - Sur une instance locale dédiée, simuler un délai ou une erreur API. Vérifier le bouton pendant l’attente, le message et la reprise. Une réponse ancienne ne doit pas recouvrir une saisie plus récente.
 

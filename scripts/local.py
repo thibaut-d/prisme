@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import socket
 import subprocess
 import time
 from http.client import HTTPConnection, HTTPException
@@ -14,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OWNER = hashlib.sha256(os.fsencode(ROOT)).hexdigest()[:12]
 CLUSTER = f"prisme-{OWNER}"
 SERVICES = ("api", "web")
+WEB_PORT = 8080
+KUBE_PORT = 6550
 
 
 def run(*args: str, capture: bool = False) -> str:
@@ -43,8 +46,20 @@ def server_state() -> str | None:
     return state
 
 
+def check_ports() -> None:
+    for port in (WEB_PORT, KUBE_PORT):
+        with socket.socket() as probe:
+            try:
+                probe.bind(("127.0.0.1", port))
+            except OSError as error:
+                raise SystemExit(
+                    f"Port local {port} indisponible. Vérifiez le service actif et "
+                    "k3d cluster list avant de relancer. Aucune image reconstruite."
+                ) from error
+
+
 def request(path: str, body: str | None = None) -> bytes:
-    connection = HTTPConnection("127.0.0.1", 8080, timeout=3)
+    connection = HTTPConnection("127.0.0.1", WEB_PORT, timeout=3)
     try:
         connection.request(
             "POST" if body else "GET", path, body, {"Content-Type": "application/json"}
@@ -68,7 +83,7 @@ def smoke_test() -> None:
             result = json.loads(request("/api/mean", '{"values":[1,2,3]}'))
             if result != {"count": 3, "mean": 2.0}:
                 raise HTTPException("Résultat de calcul inattendu")
-            print("Accueil et API vérifiés sur http://127.0.0.1:8080")
+            print(f"Accueil et API vérifiés sur http://127.0.0.1:{WEB_PORT}")
             return
         except (OSError, HTTPException, ValueError) as error:
             if time.monotonic() >= deadline:
@@ -77,9 +92,8 @@ def smoke_test() -> None:
 
 
 def deploy(state: str | None, config: Path) -> None:
-    images = [f"prisme-{service}:local" for service in SERVICES]
-    for service, image in zip(SERVICES, images, strict=True):
-        run("docker", "build", "-f", f"infra/{service}.Dockerfile", "-t", image, ".")
+    if state != "running":
+        check_ports()
     if state is None:
         run(
             "k3d",
@@ -91,15 +105,20 @@ def deploy(state: str | None, config: Path) -> None:
             "--runtime-label",
             f"prisme.checkout={OWNER}@server:0",
             "--api-port",
-            "127.0.0.1:6550",
+            f"127.0.0.1:{KUBE_PORT}",
             "--port",
-            "127.0.0.1:8080:30080@server:0",
+            f"127.0.0.1:{WEB_PORT}:30080@server:0",
             "--k3s-arg=--disable=traefik@server:0",
             "--timeout",
             "180s",
         )
     elif state != "running":
         run("k3d", "cluster", "start", CLUSTER, "--timeout", "180s")
+
+    # Let Docker reserve the shared host ports before replacing the local image tags.
+    images = [f"prisme-{service}:local" for service in SERVICES]
+    for service, image in zip(SERVICES, images, strict=True):
+        run("docker", "build", "-f", f"infra/{service}.Dockerfile", "-t", image, ".")
 
     config.write_text(run("k3d", "kubeconfig", "get", CLUSTER, capture=True), encoding="utf-8")
     run("k3d", "image", "import", *images, "--cluster", CLUSTER)

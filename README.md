@@ -43,7 +43,13 @@ Pour une première utilisation de la bibliothèque minimale, exécutez `uv run p
 uv run --locked python scripts/check.py
 ```
 
-La commande vérifie le verrou, le style, le typage strict, les tests, les imports en environnement isolé, la documentation, les compétences, le schéma OpenAPI, les types du client et la compilation web. La [CI](.github/workflows/ci.yml) rejoue ces contrôles sur Linux.
+La commande vérifie le verrou, le style, le typage strict, les tests exécutés par paquet, les imports en environnement isolé, la documentation, les compétences, le schéma OpenAPI, les types du client et la compilation web. La [CI](.github/workflows/ci.yml) rejoue ces contrôles sur Linux.
+
+Pour vérifier la compatibilité d’un serveur déjà lancé sur le port 8000, rejouez les [requêtes du client](docs/architecture/http.md) contre ce serveur.
+
+```sh
+uv run --locked pytest apps/api/tests/test_api.py --prisme-url=http://127.0.0.1:8000
+```
 
 ## Essayer Kubernetes
 

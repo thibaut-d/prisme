@@ -57,10 +57,13 @@ def check_imports(
 
 def test_workspace() -> None:
     paths = members(ROOT)
+    config = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    mypy_roots = [ROOT / path for path in config["tool"]["mypy"]["files"]]
     local = {name.replace("-", "_"): name for name in paths}
     external = dict(packages_distributions())
     graph: dict[str, set[str]] = {}
     for name, folder in paths.items():
+        assert any(folder.is_relative_to(root) for root in mypy_roots), f"Outside mypy roots {name}"
         project = tomllib.loads((folder / "pyproject.toml").read_text(encoding="utf-8"))
         declared: set[str] = {
             canonicalize_name(Requirement(d).name) for d in project["project"]["dependencies"]

@@ -9,3 +9,9 @@ def test_committed_schema_is_current() -> None:
     assert json.loads(path.read_text(encoding="utf-8")) == app.openapi(), (
         "Run uv run python scripts/openapi.py and then npm --prefix apps/web run generate:api"
     )
+
+
+def test_operation_names_used_by_generated_clients() -> None:
+    paths = app.openapi()["paths"]
+    assert paths["/api/health"]["get"]["operationId"] == "health"
+    assert paths["/api/mean"]["post"]["operationId"] == "computeMean"
