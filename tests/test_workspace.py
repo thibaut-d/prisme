@@ -33,6 +33,10 @@ def imports(path: Path) -> set[str]:
             names.update(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom) and not node.level and node.module:
             names.add(node.module)
+            # "from pkg import _impl as impl" also crosses a private boundary.
+            for alias in node.names:
+                if alias.name.startswith("_"):
+                    names.add(f"{node.module}.{alias.name}")
     return names
 
 
@@ -93,6 +97,15 @@ def test_detects_forbidden_imports(tmp_path: Path, code: str, reason: str) -> No
     source.write_text(code, encoding="utf-8")
     with pytest.raises(AssertionError, match=reason):
         check_imports(source, "example", set(), {"other": "other"}, {"pydantic": ["pydantic"]})
+
+
+def test_declared_dependency_still_requires_public_imports(tmp_path: Path) -> None:
+    source = tmp_path / "example.py"
+    source.write_text("from other import _impl as impl", encoding="utf-8")
+    with pytest.raises(AssertionError, match="use the public API"):
+        check_imports(source, "example", {"other"}, {"other": "other"}, {})
+    source.write_text("from other import public as _local_alias", encoding="utf-8")
+    check_imports(source, "example", {"other"}, {"other": "other"}, {})
 
 
 def test_empty_inventory_cannot_pass(tmp_path: Path) -> None:

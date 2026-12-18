@@ -8,7 +8,14 @@ from pydantic import ValidationError
 
 @pytest.mark.parametrize(
     "values",
-    [(2.0,), (-3.5, 0.0, 7.25), (1e20, 1.0, -1e20), (1e100,) * 1000],
+    [
+        (2.0,),
+        (-3.5, 0.0, 7.25),
+        (1e20, 1.0, -1e20),
+        (1e100,) * 1000,
+        (2e-24, 4e-24),
+        (0.01, 0.0, 0.0),
+    ],
 )
 def test_matches_exact_rational_reference(values: tuple[float, ...]) -> None:
     reference = sum(Fraction(x) for x in values) / len(values)

@@ -4,4 +4,6 @@ Suivre un champ du formulaire au modèle Pydantic et jusqu’à la réponse. Vé
 
 Comparer [le schéma](../../contracts/openapi.json) à la dernière version consommée. Identifier un champ devenu obligatoire, une borne resserrée, une unité différente ou un identifiant d’opération modifié. Rejouer un exemple valide ainsi qu’un corps invalide selon [la matrice HTTP](../architecture/http.md).
 
+Pour un rejet, envoyer une valeur synthétique reconnaissable et la chercher dans la réponse entière, y compris les messages. Le [test HTTP](../../apps/api/tests/test_api.py) couvre ce cas. Lors d’une extraction de code, vérifier aussi les deux formes d’import privé, `from package._interne import fonction` et `from package import _interne`. Le [contrôle du workspace](../../tests/test_workspace.py) doit les refuser entre membres.
+
 Montrer le résultat obtenu par le client réel, y compris en erreur. Une régénération sans différence confirme la cohérence du code généré. Une preuve de compatibilité requiert aussi le comportement attendu par l’ancien client.

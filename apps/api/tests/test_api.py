@@ -29,4 +29,12 @@ def test_compute_mean() -> None:
 def test_invalid_request(body: str) -> None:
     response = client.post("/api/mean", content=body, headers={"Content-Type": "application/json"})
     assert response.status_code == 422
-    assert "input" not in response.json()["detail"][0]
+    errors = response.json()["detail"]
+    assert errors and all(set(error) == {"loc", "msg", "type"} for error in errors)
+
+
+def test_validation_messages_never_echo_sample_values() -> None:
+    marker = "synthetic_sample_7319"
+    response = client.post("/api/mean", json={"values": [marker, marker]})
+    assert response.status_code == 422
+    assert marker not in response.text
