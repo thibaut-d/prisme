@@ -7,6 +7,7 @@ Depuis la racine, lancer `npm --prefix apps/web test`. Le [test du formulaire](.
 - Rejoindre la documentation au clavier, ouvrir un chapitre puis recharger son URL. Essayer une adresse inconnue et revenir à l’accueil.
 - Sur téléphone, vérifier que le menu s’ouvre et que tous les liens restent atteignables. Observer le focus à la fermeture et le contraste des deux thèmes. Recharger après le changement de thème.
 - Calculer une série à virgule décimale, changer la saisie et vérifier que le résultat disparaît. Essayer une entrée vide et une valeur hors limites.
+- Saisir `0,10 9007199254740993`. Le champ doit signaler la deuxième mesure sans envoyer de requête. Remplacer la série par `9007199254740992`, calculer puis recopier le résultat dans le champ. Le second calcul doit restituer la même valeur et compter une seule mesure.
 - Sur une instance locale dédiée, simuler un délai ou une erreur API. Vérifier le bouton pendant l’attente, le message et la reprise. Une réponse ancienne ne doit pas recouvrir une saisie plus récente.
 
 Consigner le navigateur, la largeur, l’état initial, les actions et le résultat. Utiliser uniquement des données fictives dans les captures.

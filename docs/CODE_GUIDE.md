@@ -18,6 +18,8 @@ Distinguer la précision des entrées de celle du calcul. Si une conversion peut
 
 TypeScript strict et accès aux index vérifiés. Dériver les échanges du contrat généré. Valider à l’exécution toute donnée non fiable qui pilote une décision. Utiliser `unknown` et un test de type lors d’une intégration incertaine. Éviter les assertions qui dissimulent une absence possible.
 
+Pour une mesure saisie en texte, vérifier ce que la conversion en `number` conserve avant l’envoi. Signaler la position d’une valeur refusée. Si un résultat peut être repris comme entrée, tester le copier-coller avec les séparateurs et la précision de l’affichage réel.
+
 Rendre visibles le chargement, l’absence de données, l’échec et la reprise. Un formulaire associe erreur et libellé au champ. Vérifier le clavier, les deux palettes et une petite largeur. [Règles de gestion d’état](architecture/web.md).
 
 ## Relecture

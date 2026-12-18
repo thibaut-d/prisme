@@ -17,7 +17,8 @@ uv run --locked pytest apps/api/tests/test_api.py -k "precision_loss or decimal_
 
 - Vérifier que `0e-400`, `0.10`, `5e-324` et `9007199254740992` sont acceptés et qu’une série d’une seule mesure restitue sa valeur.
 - Vérifier que `1e-400`, `-1e-400`, `9007199254740993` et `1.0000000000000001` entraînent un refus du lot. Exiger un statut 422, le type `precision_loss` et l’indice de la première perte dans `loc`, sans copie des mesures.
-- Pour un serveur ou un proxy, [rejouer ces cas en HTTP](../architecture/http.md) avec `--prisme-url`. Si une saisie a déjà été arrondie avant envoi, vérifier séparément la conversion chez le client.
+- Pour un serveur ou un proxy, [rejouer ces cas en HTTP](../architecture/http.md) avec `--prisme-url`.
+- Contrôler aussi les deux conversions du [formulaire](interface.md) avec `npm --prefix apps/web test`. Vérifier qu’aucune requête ne part en cas de perte à la saisie et qu’une moyenne recopiée fournit une seule mesure de même valeur.
 
 ## Selon le traitement
 

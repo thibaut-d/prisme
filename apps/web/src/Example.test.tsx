@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, test, vi } from 'vitest'
 import { Example } from './Example'
@@ -76,7 +76,47 @@ test('accepte le signe moins affiché dans l’aide et un zéro explicite', asyn
   expect(await post.mock.calls[0]?.[0].json()).toEqual({ values: [-1e100, 0] })
 })
 
-test.each(['', 'abc', '1e101', '-1e101', '1 2,3,4', '1e-400'])('bloque une série invalide "%s"', async text => {
+test.each(['9007199254740993', '−1,0000000000000001', '0.10000000000000001', '1e-400', '4e-324'])(
+  'signale la première perte de précision pour %s avant tout envoi',
+  async token => {
+    const post = vi.fn()
+    vi.stubGlobal('fetch', post)
+    const { user, input, submit } = setup()
+    await user.clear(input)
+    await user.paste(`+001,2300e+2 ${token} 0,10`)
+    await user.click(submit)
+    expect(post).not.toHaveBeenCalled()
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+    screen.getByText(/mesure 2 serait arrondie/i)
+  },
+)
+
+test.each([
+  ['+0009007199254740992,00', 9007199254740992, '9007199254740992'],
+  ['−,012300456789012344E+2', -1.2300456789012344, '-1,2300456789012344'],
+  ['50e-325', 5e-324, '5e-324'],
+] as const)('permet de réutiliser la moyenne de %s sans perte', async (text, value, display) => {
+  const post = vi.fn<(request: Request) => Promise<Response>>()
+    .mockImplementation(() => Promise.resolve(Response.json({ count: 1, mean: value })))
+  vi.stubGlobal('fetch', post)
+  const { user, input, submit } = setup()
+  await user.clear(input)
+  await user.paste(text)
+  await user.click(submit)
+  const output = within(screen.getByRole('status'))
+  const result = (await output.findByText(display)).textContent
+  await user.clear(input)
+  await user.paste(result)
+  await user.click(submit)
+  await output.findByText(display)
+  output.getByText('1 valeur')
+  expect(post).toHaveBeenCalledTimes(2)
+  for (const [request] of post.mock.calls) {
+    expect(await request.json()).toEqual({ values: [value] })
+  }
+})
+
+test.each(['', 'abc', '1e101', '-1e101', '1 2,3,4'])('bloque une série invalide "%s"', async text => {
   const post = vi.fn()
   vi.stubGlobal('fetch', post)
   const { user, input, submit } = setup()

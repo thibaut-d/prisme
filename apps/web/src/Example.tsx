@@ -6,29 +6,42 @@ import { calculateMean, seriesLimits } from './api/mean'
 const { minItems, maxItems, items: { minimum, maximum } } = seriesLimits
 const lengths = [minItems, maxItems].map(n => n.toLocaleString('fr-FR')).join(' à ')
 const range = [minimum, maximum].join(' et ').replaceAll('e+', 'e').replace('-', '−')
+const invalidSeries = `Saisissez ${lengths} nombres entre ${range}, séparés par des espaces.`
 
-function parseValues(text: string) {
-  const parts = text.trim().replaceAll('−', '-').split(/\s+/)
-  if (parts.length < minItems || parts.length > maxItems) return null
-  if (parts.some(part => !/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(part))) {
-    return null
-  }
-  const numbers: number[] = []
-  for (const part of parts) {
-    const n = Number(part.replace(',', '.'))
-    if (n < minimum || n > maximum) return null
-    // A nonzero significand can round to zero before the request is even sent.
-    if (n === 0 && /[1-9]/.test(part.replace(/e.*$/i, ''))) return null
-    numbers.push(n)
-  }
-  return numbers
+function preservesPrecision(token: string, value: number) {
+  // Compare absolute values in scientific notation, ignoring insignificant zeros.
+  const [mantissa = '', exponent = '0'] = token.replace(/^[+-]/, '').split(/e/i)
+  const [whole = '', fraction = ''] = mantissa.split('.')
+  const digits = (whole + fraction).replace(/^0+/, '')
+  if (!digits) return value === 0
+
+  const power = Number(exponent) - fraction.length + digits.length - 1
+  const [coefficient = '', roundedPower] = Math.abs(value).toExponential().split('e')
+  return power === Number(roundedPower)
+    && digits === coefficient.replace('.', '').padEnd(digits.length, '0')
 }
 
-const format = new Intl.NumberFormat('fr-FR', { maximumSignificantDigits: 12 })
+function parseValues(text: string) {
+  const parts = text.trim().replaceAll('−', '-').replaceAll(',', '.').split(/\s+/)
+  if (parts.length < minItems || parts.length > maxItems) return { error: invalidSeries }
+  const numbers: number[] = []
+  for (const [index, part] of parts.entries()) {
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(part)) return { error: invalidSeries }
+    const n = Number(part)
+    if (n < minimum || n > maximum) return { error: invalidSeries }
+    if (!preservesPrecision(part, n)) {
+      return {
+        error: `La mesure ${String(index + 1)} serait arrondie avant l’envoi. Vérifiez ses chiffres et son exposant.`,
+      }
+    }
+    numbers.push(n)
+  }
+  return { values: numbers }
+}
 
 export function Example() {
   const [text, setText] = useState('2 4 6 8')
-  const [invalid, setInvalid] = useState(false)
+  const [error, setError] = useState<string>()
   const mean = useMutation({ mutationFn: calculateMean, networkMode: 'always' })
 
   return (
@@ -41,8 +54,8 @@ export function Example() {
       <Paper variant="outlined" className="example">
         <form onSubmit={event => {
           event.preventDefault()
-          const values = parseValues(text)
-          setInvalid(!values)
+          const { values, error } = parseValues(text)
+          setError(error)
           if (values) mean.mutate(values)
         }}>
           <TextField
@@ -53,13 +66,11 @@ export function Example() {
             value={text}
             onChange={event => {
               setText(event.target.value)
-              setInvalid(false)
+              setError(undefined)
               mean.reset()
             }}
-            error={invalid}
-            helperText={invalid
-              ? `Saisissez ${lengths} nombres entre ${range}, séparés par des espaces. Vérifiez aussi les valeurs trop petites pour être représentées.`
-              : 'Séparez les nombres par des espaces. Utilisez une virgule ou un point pour les décimales.'}
+            error={!!error}
+            helperText={error ?? 'Séparez les nombres par des espaces. Utilisez une virgule ou un point pour les décimales.'}
           />
           <Button type="submit" variant="contained" disabled={mean.isPending}>
             {mean.isPending ? 'Calcul en cours…' : 'Calculer'}
@@ -69,7 +80,7 @@ export function Example() {
           {mean.isSuccess && (
             <div className="result">
               Moyenne
-              <Typography variant="h2" component="p">{format.format(mean.data.mean)}</Typography>
+              <Typography variant="h2" component="p">{String(mean.data.mean).replace('.', ',')}</Typography>
               <span>{mean.data.count} {mean.data.count === 1 ? 'valeur' : 'valeurs'}</span>
             </div>
           )}

@@ -17,7 +17,7 @@ Après validation du lot par FastAPI et Pydantic, l’API relit les nombres du c
 
 Certaines requêtes auparavant acceptées renvoient désormais 422. Par exemple, `1e-400` deviendrait zéro et `9007199254740993` deviendrait `9007199254740992`. L’API refuse le lot entier et indique l’indice de la première mesure concernée, à partir de zéro, sans recopier la mesure. Le client peut alors demander une correction à la source.
 
-Le serveur ne peut contrôler que le JSON reçu. Si le client a déjà arrondi un nombre avant l’envoi, sa valeur d’origine est perdue. Le formulaire refuse notamment une saisie non nulle convertie en zéro.
+Le serveur ne peut contrôler que le JSON reçu. Si un client a déjà arrondi un nombre avant l’envoi, sa valeur d’origine est perdue. Le [formulaire](../../apps/web/src/Example.tsx) vérifie donc aussi la conversion du texte en `number`. Il indique la position de la mesure à partir de 1 et bloque l’envoi si la conversion change sa valeur décimale.
 
 ## Rejouer les échanges de la version 0.1.0
 
