@@ -1,4 +1,4 @@
-from math import fsum
+import statistics
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -23,6 +23,5 @@ class MeanResult(BaseModel):
 
 
 def mean(batch: MeanRequest) -> MeanResult:
-    """Accumulate with compensation for cancellation across magnitudes."""
-    count = len(batch.values)
-    return MeanResult(mean=fsum(batch.values) / count, count=count)
+    """Round the mean once, even when a constant series lies on a bound."""
+    return MeanResult(mean=statistics.mean(batch.values), count=len(batch.values))

@@ -4,7 +4,7 @@
 
 1. Refaire un cas à la main ou avec une référence indépendante. Pour la [moyenne](../../packages/science/tests/test_mean.py), le calcul de référence passe par des fractions exactes des flottants saisis. Une tolérance relative de 10⁻¹⁴ laisse une marge à l’arrondi. Le zéro attendu doit rester nul dans ces tests.
 2. Essayer une valeur seule, des signes opposés, des amplitudes très différentes, la borne de taille et son dépassement. Une moyenne de `2e-24` et `4e-24` doit rester proche de `3e-24`. Un arrondi absolu à quinze décimales la ramènerait à zéro. Vérifier séparément le rejet des valeurs non finies.
-3. Rechercher une erreur plausible qui passerait malgré les tests. Par exemple, remplacer temporairement la sommation compensée par une addition naïve dans une copie isolée et vérifier la perte d’une petite valeur entre deux grandes.
+3. Vérifier les invariants indépendamment de la tolérance. Pour une série constante, la moyenne doit être identique à la valeur répétée, y compris à chaque borne. Réutiliser cette moyenne comme entrée du calcul.
 4. Si la volumétrie évolue, mesurer temps et pic mémoire sur le même jeu avant et après. Documenter la taille, le matériel et la marge acceptée. Une mesure sur une seule série courte ne valide pas la montée en charge.
 
 ## Selon le traitement

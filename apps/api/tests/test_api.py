@@ -32,6 +32,17 @@ def test_compute_mean(client: httpx2.Client, values: list[float], expected: floa
     assert result["mean"] == pytest.approx(expected, rel=1e-14, abs=0)
 
 
+@pytest.mark.parametrize("value", [-1e100, 1e100])
+def test_constant_batch_can_be_reused(client: httpx2.Client, value: float) -> None:
+    # Rounding the sum before dividing by 463 used to push the mean outside the domain.
+    first = client.post("/api/mean", json={"values": [value] * 463})
+    assert first.status_code == 200
+    result = first.json()["mean"]
+    repeated = client.post("/api/mean", json={"values": [result]})
+    assert repeated.status_code == 200
+    assert result == value
+
+
 @pytest.mark.parametrize(
     "body",
     [

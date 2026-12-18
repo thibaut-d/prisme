@@ -18,13 +18,16 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
     root = session.config.rootpath
     lock = tomllib.loads((root / "uv.lock").read_text(encoding="utf-8"))
     print("\nWorkspace tests")
-    for package in lock["package"]:
-        if "editable" not in package["source"]:
-            continue
-        directory = root / package["source"]["editable"] / "tests"
+    suites = {
+        package["name"]: root / package["source"]["editable"] / "tests"
+        for package in lock["package"]
+        if "editable" in package["source"]
+    }
+    suites["tests/"] = root / "tests"
+    for name, directory in suites.items():
         selected = {item.nodeid for item in session.items if item.path.is_relative_to(directory)}
         count = len(selected & executed)
-        print(f"{package['name']}: {len(selected)} selected, {count} executed")
+        print(f"{name}: {len(selected)} selected, {count} executed")
         if not count:
             reason = "all skipped or xfailed" if selected else "no tests selected"
             print(f"ERROR: {directory.relative_to(root)} ({reason})")

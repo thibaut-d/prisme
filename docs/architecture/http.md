@@ -10,6 +10,8 @@
 
 La taille maximale de la série est de 1 000 mesures. Chaque valeur doit être finie et comprise entre −10¹⁰⁰ et 10¹⁰⁰. Ces bornes évitent un dépassement de capacité lors de la somme. Limiter aussi la taille des corps HTTP et la fréquence des appels avant une exposition publique.
 
+Les nombres sont des flottants binaires de double précision. Le calcul porte sur les valeurs décodées. Deux entiers voisins au-delà de 2⁵³ peuvent devenir identiques. Une saisie non nulle trop petite pour être représentée est refusée par le formulaire. Un client HTTP direct doit vérifier ce cas avant l’envoi, car le décodeur JSON peut déjà avoir converti la valeur en zéro avant la validation.
+
 ## Rejouer les échanges de la version 0.1.0
 
 Les [cas HTTP](../../apps/api/tests/test_api.py) fixent les attentes des clients indépendamment des modèles Python et des types générés. Ils vérifient les statuts, les champs, les bornes, la précision du calcul et la confidentialité des erreurs. Par défaut, pytest appelle l’application FastAPI en mémoire.

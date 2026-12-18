@@ -19,14 +19,11 @@ for member in lock["manifest"]["members"]:
             check=True,
         )
         python = Path(env) / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-        subprocess.run(
-            [
-                str(python),
-                "-I",
-                "-c",
-                "import importlib, sys; importlib.import_module(sys.argv[1])",
-                member.replace("-", "_"),
-            ],
-            check=True,
+        # The API package itself has an empty initializer. Import the deployed entry point.
+        probe = (
+            "from prisme_api.main import app"
+            if member == "prisme-api"
+            else "import importlib, sys; importlib.import_module(sys.argv[1])"
         )
+        subprocess.run([str(python), "-I", "-c", probe, member.replace("-", "_")], check=True)
         print(f"{member} OK", flush=True)

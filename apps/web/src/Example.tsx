@@ -8,13 +8,20 @@ const lengths = [minItems, maxItems].map(n => n.toLocaleString('fr-FR')).join(' 
 const range = [minimum, maximum].join(' et ').replaceAll('e+', 'e').replace('-', '−')
 
 function parseValues(text: string) {
-  const parts = text.trim().split(/\s+/)
+  const parts = text.trim().replaceAll('−', '-').split(/\s+/)
   if (parts.length < minItems || parts.length > maxItems) return null
   if (parts.some(part => !/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:e[+-]?\d+)?$/i.test(part))) {
     return null
   }
-  const numbers = parts.map(part => Number(part.replace(',', '.')))
-  return numbers.every(n => n >= minimum && n <= maximum) ? numbers : null
+  const numbers: number[] = []
+  for (const part of parts) {
+    const n = Number(part.replace(',', '.'))
+    if (n < minimum || n > maximum) return null
+    // A nonzero significand can round to zero before the request is even sent.
+    if (n === 0 && /[1-9]/.test(part.replace(/e.*$/i, ''))) return null
+    numbers.push(n)
+  }
+  return numbers
 }
 
 const format = new Intl.NumberFormat('fr-FR', { maximumSignificantDigits: 12 })
@@ -51,7 +58,7 @@ export function Example() {
             }}
             error={invalid}
             helperText={invalid
-              ? `Saisissez ${lengths} nombres entre ${range}, séparés par des espaces.`
+              ? `Saisissez ${lengths} nombres entre ${range}, séparés par des espaces. Vérifiez aussi les valeurs trop petites pour être représentées.`
               : 'Séparez les nombres par des espaces. Utilisez une virgule ou un point pour les décimales.'}
           />
           <Button type="submit" variant="contained" disabled={mean.isPending}>

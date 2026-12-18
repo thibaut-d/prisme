@@ -21,12 +21,26 @@ class Health(BaseModel):
     status: Literal["ok"] = "ok"
 
 
+class ValidationError(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    loc: tuple[str | int, ...]
+    msg: str
+    type: str
+
+
+class HTTPValidationError(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    detail: list[ValidationError]
+
+
 @app.exception_handler(RequestValidationError)
 async def validation_error(_request: Request, error: RequestValidationError) -> JSONResponse:
     # Do not echo raw samples or try to encode non-finite numbers in an error.
+    issues = [
+        ValidationError(loc=tuple(e["loc"]), msg=e["msg"], type=e["type"]) for e in error.errors()
+    ]
     return JSONResponse(
-        status_code=422,
-        content={"detail": [{k: e[k] for k in ("loc", "msg", "type")} for e in error.errors()]},
+        status_code=422, content=HTTPValidationError(detail=issues).model_dump(mode="json")
     )
 
 
@@ -35,7 +49,7 @@ def health() -> Health:
     return Health()
 
 
-@app.post("/api/mean", operation_id="computeMean")
+@app.post("/api/mean", operation_id="computeMean", responses={422: {"model": HTTPValidationError}})
 def compute_mean(batch: MeanRequest) -> MeanResult:
     """Calculate the arithmetic mean of a bounded batch of measurements."""
     return mean(batch)

@@ -64,7 +64,19 @@ test('accepte les décimales françaises et efface le résultat après modificat
   expect(screen.queryByText('3,25')).toBeNull()
 })
 
-test.each(['', 'abc', '1e101', '-1e101', '1 2,3,4'])('bloque une série invalide "%s"', async text => {
+test('accepte le signe moins affiché dans l’aide et un zéro explicite', async () => {
+  const post = vi.fn<(request: Request) => Promise<Response>>()
+    .mockResolvedValue(Response.json({ count: 2, mean: -5e99 }))
+  vi.stubGlobal('fetch', post)
+  const { user, input, submit } = setup()
+  await user.clear(input)
+  await user.paste('−1e100 0e-400')
+  await user.click(submit)
+  expect(post).toHaveBeenCalledTimes(1)
+  expect(await post.mock.calls[0]?.[0].json()).toEqual({ values: [-1e100, 0] })
+})
+
+test.each(['', 'abc', '1e101', '-1e101', '1 2,3,4', '1e-400'])('bloque une série invalide "%s"', async text => {
   const post = vi.fn()
   vi.stubGlobal('fetch', post)
   const { user, input, submit } = setup()
