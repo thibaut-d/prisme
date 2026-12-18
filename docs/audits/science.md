@@ -7,6 +7,18 @@
 3. Vérifier les invariants indépendamment de la tolérance. Pour une série constante, la moyenne doit être identique à la valeur répétée, y compris à chaque borne. Réutiliser cette moyenne comme entrée du calcul.
 4. Si la volumétrie évolue, mesurer temps et pic mémoire sur le même jeu avant et après. Documenter la taille, le matériel et la marge acceptée. Une mesure sur une seule série courte ne valide pas la montée en charge.
 
+## Vérifier la précision à l’entrée HTTP
+
+Rejouer les [tests du contrat](../../apps/api/tests/test_api.py) avec des nombres écrits directement dans le corps JSON. Construire la requête avec un flottant Python transformerait déjà `1e-400` en zéro et masquerait le défaut.
+
+```sh
+uv run --locked pytest apps/api/tests/test_api.py -k "precision_loss or decimal_round_trip"
+```
+
+- Vérifier que `0e-400`, `0.10`, `5e-324` et `9007199254740992` sont acceptés et qu’une série d’une seule mesure restitue sa valeur.
+- Vérifier que `1e-400`, `-1e-400`, `9007199254740993` et `1.0000000000000001` entraînent un refus du lot. Exiger un statut 422, le type `precision_loss` et l’indice de la première perte dans `loc`, sans copie des mesures.
+- Pour un serveur ou un proxy, [rejouer ces cas en HTTP](../architecture/http.md) avec `--prisme-url`. Si une saisie a déjà été arrondie avant envoi, vérifier séparément la conversion chez le client.
+
 ## Selon le traitement
 
 - **Paramètres configurables** — Exercer au moins un cas avec les valeurs livrées. Vérifier un effet attendu par une référence indépendante de la configuration, y compris le nombre d’observations traitées.

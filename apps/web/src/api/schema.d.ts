@@ -33,6 +33,10 @@ export interface paths {
         /**
          * Compute Mean
          * @description Calculate the arithmetic mean of a bounded batch of measurements.
+         *
+         *     Each JSON number must retain its decimal value when converted to a double and
+         *     written back in its shortest decimal form. HTTP 422 reports `precision_loss`
+         *     at the first affected sample's zero-based index.
          */
         post: operations["computeMean"];
         delete?: never;

@@ -1,3 +1,5 @@
+import json
+from decimal import Decimal, InvalidOperation
 from typing import Literal
 
 from fastapi import FastAPI, Request
@@ -49,7 +51,34 @@ def health() -> Health:
     return Health()
 
 
+def _validate_precision(body: bytes, batch: MeanRequest) -> None:
+    # FastAPI already validated the shape. Keep each number as text until we know its index.
+    tokens: list[str] = json.loads(body, parse_float=str, parse_int=str)["values"]
+    for index, (token, value) in enumerate(zip(tokens, batch.values, strict=True)):
+        try:
+            preserved = Decimal(token) == Decimal(str(value))
+        except InvalidOperation:
+            # An extreme exponent can exceed Decimal's range even when float returned zero.
+            preserved = False
+        if not preserved:
+            raise RequestValidationError(
+                [
+                    {
+                        "loc": ("body", "values", index),
+                        "type": "precision_loss",
+                        "msg": "Send a number that round-trips through double precision.",
+                    }
+                ]
+            )
+
+
 @app.post("/api/mean", operation_id="computeMean", responses={422: {"model": HTTPValidationError}})
-def compute_mean(batch: MeanRequest) -> MeanResult:
-    """Calculate the arithmetic mean of a bounded batch of measurements."""
+async def compute_mean(batch: MeanRequest, request: Request) -> MeanResult:
+    """Calculate the arithmetic mean of a bounded batch of measurements.
+
+    Each JSON number must retain its decimal value when converted to a double and
+    written back in its shortest decimal form. HTTP 422 reports `precision_loss`
+    at the first affected sample's zero-based index.
+    """
+    _validate_precision(await request.body(), batch)
     return mean(batch)

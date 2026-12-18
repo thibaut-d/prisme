@@ -44,6 +44,54 @@ def test_constant_batch_can_be_reused(client: httpx2.Client, value: float) -> No
 
 
 @pytest.mark.parametrize(
+    ("tokens", "index"),
+    [
+        (["1e-400"], 0),
+        (["0.10", "-1e-400"], 1),
+        (["1", "2", "9007199254740993"], 2),
+        (["1.0000000000000001", "1e-400"], 0),
+        (["0.1", "0.10000000000000001"], 1),
+        (["1", "1e-9999999999999999999"], 1),
+    ],
+)
+def test_precision_loss_reports_the_sample_index(
+    client: httpx2.Client, tokens: list[str], index: int
+) -> None:
+    # Construct raw JSON so the test client cannot round the sample before transmission.
+    response = client.post(
+        "/api/mean",
+        content='{"values":[' + ",".join(tokens) + "]}",
+        headers={"Content-Type": "application/json"},
+    )
+    assert response.status_code == 422
+    (issue,) = response.json()["detail"]
+    assert set(issue) == {"loc", "msg", "type"}
+    assert issue["type"] == "precision_loss"
+    assert issue["loc"] == ["body", "values", index]
+    assert issue["msg"] and tokens[index] not in response.text
+
+
+@pytest.mark.parametrize(
+    ("token", "expected"),
+    [
+        ("0e-400", 0.0),
+        ("0.10", 0.1),
+        ("5e-324", 5e-324),
+        ("9007199254740992", 2**53),
+        ("100000000000000000000", 1e20),
+    ],
+)
+def test_decimal_round_trip(client: httpx2.Client, token: str, expected: float) -> None:
+    response = client.post(
+        "/api/mean",
+        content='{"values":[' + token + "]}",
+        headers={"Content-Type": "application/json"},
+    )
+    assert response.status_code == 200
+    assert response.json() == {"mean": expected, "count": 1}
+
+
+@pytest.mark.parametrize(
     "body",
     [
         '{"values":[]}',

@@ -7,10 +7,17 @@
 | `GET /api/health` | 200 et `{"status":"ok"}` |
 | `POST /api/mean` avec `{"values":[1,2,4.5]}` | 200 et `{"count":3,"mean":2.5}` |
 | Tableau vide, booléen, texte, valeur hors plage ou champ supplémentaire | 422 et une liste `detail` contenant le chemin, le type et le message d’erreur |
+| `POST /api/mean` avec `{"values":[1,1e-400]}` | 422 avec `type` égal à `precision_loss` et `loc` égal à `["body","values",1]` |
 
 La taille maximale de la série est de 1 000 mesures. Chaque valeur doit être finie et comprise entre −10¹⁰⁰ et 10¹⁰⁰. Ces bornes évitent un dépassement de capacité lors de la somme. Limiter aussi la taille des corps HTTP et la fréquence des appels avant une exposition publique.
 
-Les nombres sont des flottants binaires de double précision. Le calcul porte sur les valeurs décodées. Deux entiers voisins au-delà de 2⁵³ peuvent devenir identiques. Une saisie non nulle trop petite pour être représentée est refusée par le formulaire. Un client HTTP direct doit vérifier ce cas avant l’envoi, car le décodeur JSON peut déjà avoir converti la valeur en zéro avant la validation.
+## Précision des mesures
+
+Après validation du lot par FastAPI et Pydantic, l’API relit les nombres du corps JSON. Elle compare chaque valeur décimale reçue à l’écriture décimale courte du flottant validé avec `Decimal(token) == Decimal(str(value))`. Ainsi, `0.10` et `0.1` sont équivalents. Le calcul et son résultat restent en double précision, avec les arrondis propres à ce format.
+
+Certaines requêtes auparavant acceptées renvoient désormais 422. Par exemple, `1e-400` deviendrait zéro et `9007199254740993` deviendrait `9007199254740992`. L’API refuse le lot entier et indique l’indice de la première mesure concernée, à partir de zéro, sans recopier la mesure. Le client peut alors demander une correction à la source.
+
+Le serveur ne peut contrôler que le JSON reçu. Si le client a déjà arrondi un nombre avant l’envoi, sa valeur d’origine est perdue. Le formulaire refuse notamment une saisie non nulle convertie en zéro.
 
 ## Rejouer les échanges de la version 0.1.0
 

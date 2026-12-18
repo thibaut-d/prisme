@@ -12,6 +12,8 @@ Annoter les signatures et les retours, y compris les tests. Éviter les contourn
 
 Pour un résultat numérique, préciser unité, domaine, ordre de grandeur et précision attendue. Comparer à une référence indépendante. Tester les bornes, les valeurs non finies et les cas dégénérés. Pour une méthode aléatoire, injecter le générateur et fixer la graine du test. Pour une optimisation, relever temps et mémoire avant et après sur la même entrée synthétique.
 
+Distinguer la précision des entrées de celle du calcul. Si une conversion peut altérer une mesure, définir les arrondis acceptables dans le contrat et contrôler la valeur là où son écriture originale est encore disponible. Pour la [moyenne HTTP](architecture/http.md), comparer la valeur décimale reçue à celle que restitue le flottant avant de lancer le calcul. Envoyer du JSON brut dans les [tests de régression](audits/science.md) pour éviter un arrondi par le client de test.
+
 ## TypeScript et interface
 
 TypeScript strict et accès aux index vérifiés. Dériver les échanges du contrat généré. Valider à l’exécution toute donnée non fiable qui pilote une décision. Utiliser `unknown` et un test de type lors d’une intégration incertaine. Éviter les assertions qui dissimulent une absence possible.

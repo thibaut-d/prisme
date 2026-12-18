@@ -137,7 +137,7 @@
     },
     "/api/mean": {
       "post": {
-        "description": "Calculate the arithmetic mean of a bounded batch of measurements.",
+        "description": "Calculate the arithmetic mean of a bounded batch of measurements.\n\nEach JSON number must retain its decimal value when converted to a double and\nwritten back in its shortest decimal form. HTTP 422 reports `precision_loss`\nat the first affected sample's zero-based index.",
         "operationId": "computeMean",
         "requestBody": {
           "content": {

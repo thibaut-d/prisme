@@ -11,7 +11,7 @@ Choisir les lignes pertinentes. Les commandes partent de la racine après [insta
 | Déclencheur | Contrôle reproductible | Question de revue |
 | --- | --- | --- |
 | Ajout, extraction ou déplacement Python | `uv run pytest tests/test_workspace.py -s` puis `uv run python scripts/isolated.py` | Le nom attendu apparaît-il dans les deux inventaires ? L’API publique suffit-elle ? |
-| Algorithme ou nouvelle donnée | `uv run pytest packages/science` | [Les unités, la précision et la référence](audits/science.md) permettent-elles de réfuter le résultat ? |
+| Algorithme, nouvelle donnée ou conversion numérique | `uv run pytest packages/science apps/api` | [Les unités, la précision des entrées et la référence](audits/science.md) permettent-elles de réfuter le résultat ? |
 | Changement de modèle ou de point d’entrée | `uv run pytest apps/api tests/test_contract.py` | [Les clients existants](audits/contrats.md) continuent-ils à comprendre les réponses et les erreurs ? |
 | État ou interaction web | `npm --prefix apps/web test` puis `npm --prefix apps/web run build` | [La vue](audits/interface.md) montre-t-elle le résultat de la bonne requête, même en cas d’échec ? |
 | Documentation, compétence ou organisation | `uv run pytest tests/test_guidance.py` | Les liens et les instructions fonctionnent-ils dans une copie propre, sans contexte de conversation ? |
