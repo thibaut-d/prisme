@@ -32,7 +32,7 @@ Codex lit [AGENTS.md](AGENTS.md). Claude Code retrouve les mêmes consignes via 
 | Corriger un défaut | Code concerné, tests associés et [contrôles ciblés](docs/AUDITS.md) | Comment reproduire le défaut et montrer que la correction fonctionne. |
 | Relire un changement ou auditer un module | [Catalogue des audits](docs/AUDITS.md) et [audit-change](.agents/skills/audit-change/SKILL.md) | Quels risques ont été examinés, avec quelles preuves et quelles limites. |
 
-**Pour demander une relecture**, utilisez `$audit-change` dans Codex ou `/audit-change` dans Claude Code. Indiquez la zone à examiner et, si vous le souhaitez, un [point de vue](docs/audits/personas/README.md) comme celui de Nora qui découvre le projet. Précisez « revue seule » pour laisser les fichiers intacts. Par défaut, l’agent inscrit les corrections à prévoir dans les fiches du [TODO](TODO.md).
+**Pour demander une relecture**, utilisez `$audit-change` dans Codex ou `/audit-change` dans Claude Code. Indiquez la zone à examiner et la question à trancher. Précisez « revue seule » pour laisser les fichiers intacts. Par défaut, l’agent inscrit les corrections à prévoir dans les fiches du [TODO](TODO.md).
 
 **Avant de changer de session**, demandez à l’agent de noter dans la fiche du sujet le résultat des vérifications, les blocages et la prochaine action. Quand le critère de réussite est atteint, retirez le sujet du TODO. Les décisions durables restent dans l’architecture et les comportements attendus dans les tests.
 
@@ -46,7 +46,7 @@ Un agent peut réussir chacune des tâches que je lui confie et laisser derrièr
 
 **Comment un agent peut-il reprendre le travail d’un autre sans avoir accès à nos conversations précédentes ?**
 
-C’est la question qui m’a conduit à créer [Prisme](https://github.com/thibaut-d/prisme), un modèle de dépôt GitHub pour démarrer un projet avec Claude Code ou Codex. J’y conserve, à côté du code, des fichiers Markdown qui expliquent comment le projet est organisé, pourquoi on a fait certains choix et où en est le travail.
+C’est pour faciliter cette reprise que j’ai créé Prisme. À côté du code, je conserve des fichiers Markdown qui expliquent comment le projet est organisé, pourquoi on a fait certains choix et où en est le travail.
 
 ### Pourquoi je consacre des tokens à la documentation
 
@@ -122,31 +122,14 @@ Si je sais ce que je cherche, je choisis un [contrôle spécialisé](docs/audits
 
 Une seule skill, [audit-change](.agents/skills/audit-change/SKILL.md), explique comment mener ces revues. L’agent ouvre les fiches dont il a besoin. Je peux ainsi enrichir la bibliothèque d’audits sans imposer sa lecture à chaque session.
 
-### Se mettre à la place des utilisateurs et des contributeurs
+### Mes quatre priorités pour les audits
 
-Quand je ne sais pas quel défaut chercher, je me demande qui va devoir se servir de ce qu’on a développé et dans quelles conditions.
+Chacun des [six personas](docs/audits/personas/README.md) représente un rôle que peut tenir un humain ou un agent de code IA, de la première relecture d’un module au diagnostic d’une panne.
 
-J’ai décrit [six personas](docs/audits/personas/README.md) dans des fiches Markdown. Chaque fiche présente un rôle, un problème à résoudre et les moyens disponibles. Je demande à l’agent de se mettre à la place du personnage, en tenant compte de ce qu’il sait déjà, du temps qu’il a et des informations auxquelles il a accès.
-
-Selon la question, je choisis un ou plusieurs de ces rôles. Pour un bilan général, je demande à l’agent de les endosser tous les six, l’un après l’autre.
-
-**Nora** vient de rejoindre l’équipe de développement. Elle maîtrise le langage et découvre le projet. Pour sa première revue de code, peut-elle suivre les grandes étapes du traitement et expliquer l’effet de la modification sans lire le détail de chaque fonction ?
-
-**Gérard** développe depuis des années en C++ et en Java. Il doit utiliser une bibliothèque Python qu’il découvre. En lisant les signatures des fonctions et les types, peut-il savoir quelles données fournir, ce qu’il va recevoir et quelles erreurs prévoir ?
-
-**Sophie** reprend un module six mois après son écriture. Elle doit modifier une règle sans pouvoir interroger l’auteur du code. Peut-elle trouver où intervenir et quels tests lancer pour s’assurer qu’elle n’a rien cassé ailleurs ?
-
-**Patrick** est d’astreinte. À trois heures du matin, un traitement s’interrompt. Les journaux d’exécution lui permettent-ils de savoir ce qui a échoué, ce qui a déjà été enregistré et s’il peut relancer le traitement sans créer de doublons ?
-
-**Paul** est architecte logiciel. Il examine une proposition de refonte et cherche l’architecture la plus lisible qui réponde au besoin. Le rôle de chaque composant est-il clair ? Peut-on suivre facilement le cheminement des données d’un composant à l’autre ?
-
-**Alain** prépare la mise en production. Les premiers essais ont réussi, mais ils ne portaient que sur un petit échantillon de données. Les serveurs disponibles pourront-ils traiter la totalité des données dans le délai prévu sans manquer de mémoire ?
-
-Ce qui m’intéresse, c’est de savoir où chacun risque de se retrouver bloqué. L’agent peut très bien découvrir en lisant le code qu’une relance est sans danger. Mais à trois heures du matin, quelle ligne du journal permet à Patrick de le savoir ?
-
-Chacun de ces rôles peut être tenu par un humain ou par un agent. Un agent qui démarre une nouvelle session sans historique se retrouve d’ailleurs dans une situation très proche de celle de Nora.
-
-C’est aussi pour ça que je tiens à garder le code lisible et bien organisé. Les humains qui le lisent encore y gagnent du temps. Les agents trouvent plus vite où intervenir et consomment moins de tokens pour comprendre le projet.
+- **[Supprimer les abstractions inutiles](docs/audits/qualite/abstractions.md#couches).** Quand il faut traverser plusieurs couches pour atteindre une règle, je demande ce que chacune apporte. Si une couche ne fait que transmettre les mêmes arguments, que perdrait-on en la supprimant ?
+- **[Faciliter la maintenance](docs/audits/qualite/couplage.md#modification).** Peut-on modifier une règle à un seul endroit, identifier les composants concernés et retrouver les tests qui vérifient son comportement ?
+- **[Aider les agents à retrouver le code](docs/audits/qualite/lisibilite.md#noms).** Je pars d’un terme de la spécification et je le cherche avec `git grep`. Est-ce que je retrouve la règle et ses tests, ou faut-il déjà connaître le vocabulaire propre à chaque module ?
+- **[Vérifier le passage à l’échelle](docs/audits/fiabilite/ressources.md#volume).** Quand le volume de données double, que deviennent le temps de calcul et la mémoire utilisée ? Je compare les mesures aux ressources disponibles et au délai attendu en production.
 
 ### Comment les constats rejoignent le TODO
 
@@ -156,7 +139,7 @@ Pour une vérification courante, un compte rendu suffit. Si je demande une **rev
 
 Je conserve alors le [rapport détaillé](docs/audits/rapport.md) en local pour comparer les résultats d’une passe à l’autre. Un défaut qu’on vient de découvrir peut être ancien. Pour parler de régression, je vérifie que le même contrôle réussissait auparavant dans des conditions comparables.
 
-L’agent inscrit les corrections à faire dans les fiches de suivi reliées à `TODO.md`. Si plusieurs personas signalent le même problème, une seule tâche suffit. Elle indique où intervenir, quelle correction envisager et comment vérifier le résultat. Un autre agent peut la reprendre sans avoir accès au rapport local.
+L’agent inscrit les corrections à faire dans les fiches de suivi reliées à `TODO.md`. Si plusieurs contrôles révèlent le même problème, une seule tâche suffit. Elle indique où intervenir, quelle correction envisager et comment vérifier le résultat. Un autre agent peut la reprendre sans avoir accès au rapport local.
 
 Une fois la correction vérifiée, je retire la tâche de la fiche. Quand toutes les tâches sont terminées, je retire la ligne correspondante de `TODO.md`. Les tests et les décisions d’architecture restent dans le dépôt. **La taille du TODO dépend ainsi du travail en cours, quelle que soit l’ancienneté du projet.**
 
@@ -167,8 +150,6 @@ Quand un problème revient, je me demande ce qui a manqué à l’agent pour l�
 Je réserve la [mémoire personnelle de Claude Code et de Codex](docs/agents.md) à mes préférences de travail. Les décisions dont dépend le reste de l’équipe ont leur place dans le dépôt.
 
 C’est à la session suivante que je juge si cette organisation fonctionne. Est-ce que je peux changer d’agent et reprendre le travail là où on s’était arrêté, sans avoir à raconter toute l’histoire du projet ?
-
-[Prisme est disponible sur GitHub](https://github.com/thibaut-d/prisme) sous licence MIT. On peut en créer une copie avec **Use this template** et adapter le squelette de l’application aux besoins du projet.
 
 ## Lancer le projet
 
