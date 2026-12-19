@@ -6,7 +6,7 @@ Une personne saisit une courte série de mesures exprimées dans la même unité
 
 | Action | Résultat attendu | Preuve |
 | --- | --- | --- |
-| Saisir `1 2 4,5` puis calculer | La vue affiche 2,5 et trois valeurs | [Test HTTP](../../apps/api/tests/test_api.py) et essai réel du [README](../../README.md) |
+| Saisir `1 2 4,5` puis calculer | La vue affiche 2,5 et trois valeurs | [Test HTTP](../../apps/api/tests/test_api.py) et essai réel du [README](../../README.md#lancer-le-projet) |
 | Modifier la série après calcul | Le résultat précédent disparaît | [Test du formulaire](../../apps/web/src/Example.test.tsx) |
 | Saisir `0,10 9007199254740993` | Le champ signale que la deuxième mesure serait arrondie et bloque l’envoi | [Test du formulaire](../../apps/web/src/Example.test.tsx) |
 | Recopier la moyenne de `9007199254740992` comme nouvelle série | La vue restitue la même valeur et compte une seule mesure | [Test de réutilisation](../../apps/web/src/Example.test.tsx) |

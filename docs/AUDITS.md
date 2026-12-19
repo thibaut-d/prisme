@@ -1,6 +1,6 @@
 # Catalogue des audits
 
-Définir la question et le périmètre avant d’ouvrir les fiches. Les commandes partent de la racine après [installation](../README.md).
+Définir la question et le périmètre avant d’ouvrir les fiches. Les commandes partent de la racine après [installation](../README.md#lancer-le-projet).
 
 | Besoin | Par où commencer |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Revue de l’interface
 
-Démarrer les deux serveurs du [guide](../../README.md). Utiliser une grande fenêtre et une largeur de téléphone. Refaire le parcours sur le site compilé si le thème ou les ressources ont changé.
+Démarrer les deux serveurs du [guide](../../README.md#lancer-le-projet). Utiliser une grande fenêtre et une largeur de téléphone. Refaire le parcours sur le site compilé si le thème ou les ressources ont changé.
 
 Depuis la racine, lancer `npm --prefix apps/web test`. Le [test du formulaire](../../apps/web/src/Example.test.tsx) compare les bornes du client au [contrat OpenAPI](../../contracts/openapi.json) et vérifie deux réponses reçues dans le désordre. Le [test de navigation](../../apps/web/src/router.test.tsx) compare les destinations du tiroir et de la barre principale. Le navigateur reste nécessaire pour contrôler l’affichage à chaque largeur.
 

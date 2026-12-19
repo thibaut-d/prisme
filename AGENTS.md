@@ -1,6 +1,6 @@
 # Travailler dans Prisme
 
-Les commandes partent de la racine. Pour installer les dépendances, suivre le [README](README.md).
+Les commandes partent de la racine. Pour installer les dépendances, suivre le [README](README.md#lancer-le-projet).
 Le dépôt doit rester utilisable dans une session sans mémoire personnelle.
 
 ## Avant de modifier

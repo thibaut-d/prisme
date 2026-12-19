@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="prisme-map map-file" width="840" height="1322" viewBox="0 0 840 1322" role="group" aria-labelledby="pnfiletitle pnfiledesc" lang="fr"><title id="pnfiletitle">Comment l’agent s’oriente</title><desc id="pnfiledesc">Claude Code lit CLAUDE.md, qui importe AGENTS.md. Codex lit AGENTS.md directement. Les branches indiquent les fichiers et les skills utiles selon la tâche. Les contrôles automatiques, les audits ciblés et les revues de fond ont chacun leur parcours. Un audit avec suivi produit un rapport local et des actions dans le TODO. Les liens pointent vers les fichiers de cette copie du dépôt.</desc>
+<defs><marker id="pnfileto" orient="auto" markerWidth="8" markerHeight="8" refX="6.3" refY="4" markerUnits="userSpaceOnUse"><path d="M0 0 L7.5 4 L0 8 L1.7 4 Z" fill="#366761"/></marker></defs>
+<style>.map-file a{cursor:pointer;outline:none}.map-file a:hover .node,.map-file a:focus .node{stroke:#ad4728;stroke-width:2.5}.map-file a:hover text,.map-file a:focus text{text-decoration:underline}</style>
+<rect x="1" y="1" width="838" height="1320" rx="14" fill="#fff7e9" stroke="#e1cfb1" stroke-width="1.5"/>
+<text x="29" y="48" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" fill="#143538" text-anchor="start" >Comment l’agent s’oriente</text>
+<g transform="translate(505 38) scale(1)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="522" y="43" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#123d3e" text-anchor="start" >Document</text>
+<path transform="translate(643 38) scale(1)" d="M0 -10 L2.1 -3.5 L7 -7 L3.5 -2 L10 0 L3.5 2 L7 7 L2.1 3.5 L0 10 L-2.1 3.5 L-7 7 L-3.5 2 L-10 0 L-3.5 -2 L-7 -7 L-2.1 -3.5 Z" fill="#a73f22"/>
+<text x="660" y="43" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#a73f22" text-anchor="start" >Skill</text>
+<text x="700" y="43" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="400" fill="#a73f22" text-anchor="start" >(SKILL.md)</text>
+<path d="M29 70H811" fill="none" stroke="#d9cdb7" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(53 119) scale(1)">
+<path d="M0 -12 V-22" fill="none" stroke="#123d3e" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="-22.6" r="4.6" fill="#efaf38"/>
+<rect x="-24" y="-5" width="48" height="13" rx="4" fill="#123d3e" />
+<rect x="-20" y="-15" width="40" height="33" rx="9" fill="#d75e31" />
+<rect x="-16" y="-9" width="32" height="20" rx="6" fill="#fff7e9" />
+<rect x="-14.5" y="-7.5" width="29" height="17" rx="5" fill="#123d3e" />
+<circle cx="-6.3" cy="1" r="2.7" fill="#fff7e9"/>
+<circle cx="6.3" cy="1" r="2.7" fill="#fff7e9"/>
+</g>
+<text x="86" y="125" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#143538" text-anchor="start" >Claude Code</text>
+<path d="M206 119 L231 119" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../CLAUDE.md" target="_blank" rel="noopener noreferrer" aria-label="CLAUDE.md" tabindex="0"><title>CLAUDE.md</title>
+<rect x="239" y="97" width="141" height="44" rx="6" fill="#d9eee3" class="node"/>
+<g transform="translate(260.545 119) scale(0.92)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="276.545" y="124.94" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="700" fill="#123d3e" text-anchor="start" textLength="89.91" lengthAdjust="spacingAndGlyphs">CLAUDE.md</text>
+</a>
+<path d="M389 119 L487 119" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="438" y="110" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" fill="#465e5d" text-anchor="middle" >importe</text>
+<a href="../../AGENTS.md" target="_blank" rel="noopener noreferrer" aria-label="AGENTS.md" tabindex="0"><title>AGENTS.md</title>
+<rect x="496" y="97" width="143" height="44" rx="6" fill="#123d3e" class="node"/>
+<g transform="translate(518.5450000000001 119) scale(0.92)" fill="none" stroke="#fffdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="534.5450000000001" y="124.94" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="700" fill="#fffdf8" text-anchor="start" textLength="89.91" lengthAdjust="spacingAndGlyphs">AGENTS.md</text>
+</a>
+<path d="M690 119 L648 119" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<g transform="translate(724 119) scale(1)">
+<path d="M0 -12 V-22" fill="none" stroke="#123d3e" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="-22.6" r="4.6" fill="#efaf38"/>
+<rect x="-24" y="-5" width="48" height="13" rx="4" fill="#123d3e" />
+<rect x="-20" y="-15" width="40" height="33" rx="9" fill="#498d82" />
+<rect x="-16" y="-9" width="32" height="20" rx="6" fill="#fff7e9" />
+<rect x="-14.5" y="-7.5" width="29" height="17" rx="5" fill="#123d3e" />
+<circle cx="-6.3" cy="1" r="2.7" fill="#fff7e9"/>
+<circle cx="6.3" cy="1" r="2.7" fill="#fff7e9"/>
+</g>
+<text x="758" y="125" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#143538" text-anchor="start" >Codex</text>
+<path d="M567 142 L567 164" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<rect x="27" y="170" width="786" height="61" rx="9" fill="#123d3e" />
+<text x="47" y="207" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#ffcb71" text-anchor="start" >Avant de coder</text>
+<path d="M199 185V216" fill="none" stroke="#76a39a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="218" y="207" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#fffdf8" text-anchor="start" >État de Git, code concerné et test le plus proche</text>
+<a href="../../docs/CODE_GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="docs/CODE_GUIDE.md" tabindex="0"><title>docs/CODE_GUIDE.md</title>
+<rect x="583" y="184.5" width="211" height="33" rx="6" fill="#fffdf8" class="node"/>
+<g transform="translate(602.0825 201) scale(0.92)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="618.0825" y="206.445" font-family="Consolas, 'Courier New', monospace" font-size="16.5" font-weight="700" fill="#123d3e" text-anchor="start" textLength="164.84" lengthAdjust="spacingAndGlyphs">docs/CODE_GUIDE.md</text>
+</a>
+<text x="28" y="281" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#143538" text-anchor="start" >Selon la tâche</text>
+<text x="810" y="280" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#465e5d" text-anchor="end" >Plusieurs branches peuvent se combiner.</text>
+<path d="M41 308V704" fill="none" stroke="#366761" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="41" cy="308" r="4.5" fill="#366761"/>
+<path d="M41 314 V321 Q41 334 54 334 H68" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="80" y="340" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#143538" text-anchor="start" >Reprendre une tâche</text>
+<path d="M277 334 L298 334" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M79 364 H810" fill="none" stroke="#d9cdb7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 374 V381 Q41 394 54 394 H68" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="80" y="400" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#143538" text-anchor="start" >Revoir la structure</text>
+<path d="M277 394 L298 394" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M79 424.5 H810" fill="none" stroke="#d9cdb7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 447 V454 Q41 467 54 467 H68" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="80" y="473" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#143538" text-anchor="start" >Préparer un plan</text>
+<path d="M277 467 L298 467" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M79 511.5 H810" fill="none" stroke="#d9cdb7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 524 V531 Q41 544 54 544 H68" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="80" y="550" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#143538" text-anchor="start" >Créer une bibliothèque</text>
+<path d="M277 544 L298 544" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M79 574 H810" fill="none" stroke="#d9cdb7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 584 V591 Q41 604 54 604 H68" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="80" y="610" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#143538" text-anchor="start" >Modifier l’API</text>
+<path d="M277 604 L298 604" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M79 634 H810" fill="none" stroke="#d9cdb7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 644 V651 Q41 664 54 664 H68" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="80" y="670" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#143538" text-anchor="start" >Modifier l’interface</text>
+<path d="M277 664 L298 664" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M79 694 H810" fill="none" stroke="#d9cdb7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M41 704 V711 Q41 724 54 724 H68" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="80" y="730" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#143538" text-anchor="start" >Corriger un défaut</text>
+<path d="M277 724 L298 724" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../TODO.md" target="_blank" rel="noopener noreferrer" aria-label="TODO.md" tabindex="0"><title>TODO.md</title>
+<rect x="308" y="316" width="116" height="36" rx="6" fill="#d9eee3" class="node"/>
+<g transform="translate(328.9775 334) scale(0.92)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="344.9775" y="339.61" font-family="Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#123d3e" text-anchor="start" textLength="66.05" lengthAdjust="spacingAndGlyphs">TODO.md</text>
+</a>
+<path d="M433 334 L459 334" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../todo" target="_blank" rel="noopener noreferrer" aria-label="Fiche de suivi" tabindex="0"><title>Fiche de suivi</title>
+<rect x="470" y="318" width="150" height="32" rx="4" fill="#fffdf8" class="node" stroke="#cbc4b1" stroke-width="1"/>
+<text x="545" y="339.25" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#123d3e" text-anchor="middle" >Fiche de suivi</text>
+</a>
+<path d="M627 334 L645 334" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="653" y="339" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#465e5d" text-anchor="start" >Dernière vérification</text>
+<a href="../../ARCHITECTURE.md" target="_blank" rel="noopener noreferrer" aria-label="ARCHITECTURE.md" tabindex="0"><title>ARCHITECTURE.md</title>
+<rect x="308" y="376" width="185" height="36" rx="6" fill="#d9eee3" class="node"/>
+<g transform="translate(325.7375 394) scale(0.92)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="341.7375" y="399.61" font-family="Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#123d3e" text-anchor="start" textLength="141.53" lengthAdjust="spacingAndGlyphs">ARCHITECTURE.md</text>
+</a>
+<path d="M503 394 L529 394" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../docs/architecture" target="_blank" rel="noopener noreferrer" aria-label="Composants et dépendances" tabindex="0"><title>Composants et dépendances</title>
+<rect x="540" y="378" width="263" height="32" rx="4" fill="#fffdf8" class="node" stroke="#cbc4b1" stroke-width="1"/>
+<text x="671.5" y="399.25" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" fill="#123d3e" text-anchor="middle" >Composants et dépendances</text>
+</a>
+<a href="../../.agents/skills/plan-change/SKILL.md" target="_blank" rel="noopener noreferrer" aria-label="Skill plan-change" tabindex="0"><title>Skill plan-change</title>
+<rect x="308" y="449" width="155" height="36" rx="18" fill="#ffe1c8" class="node"/>
+<path transform="translate(329.6075 467) scale(0.91)" d="M0 -10 L2.1 -3.5 L7 -7 L3.5 -2 L10 0 L3.5 2 L7 7 L2.1 3.5 L0 10 L-2.1 3.5 L-7 7 L-3.5 2 L-10 0 L-3.5 -2 L-7 -7 L-2.1 -3.5 Z" fill="#a73f22"/>
+<text x="345.6075" y="472.61" font-family="Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#a73f22" text-anchor="start" textLength="103.79" lengthAdjust="spacingAndGlyphs">plan-change</text>
+</a>
+<path d="M472 467H480 Q488 467 488 457V455 Q488 446 498 446H508" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M480 467Q488 467 488 477V479Q488 488 498 488H508" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../TODO.md" target="_blank" rel="noopener noreferrer" aria-label="TODO.md" tabindex="0"><title>TODO.md</title>
+<rect x="519" y="430.5" width="111" height="31" rx="6" fill="#d9eee3" class="node"/>
+<g transform="translate(539.42 446) scale(0.92)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="555.42" y="451.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#123d3e" text-anchor="start" textLength="62.16" lengthAdjust="spacingAndGlyphs">TODO.md</text>
+</a>
+<a href="../../ARCHITECTURE.md" target="_blank" rel="noopener noreferrer" aria-label="ARCHITECTURE.md" tabindex="0"><title>ARCHITECTURE.md</title>
+<rect x="639" y="430.5" width="168" height="31" rx="6" fill="#d9eee3" class="node"/>
+<g transform="translate(652.4 446) scale(0.92)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="668.4" y="451.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#123d3e" text-anchor="start" textLength="133.20" lengthAdjust="spacingAndGlyphs">ARCHITECTURE.md</text>
+</a>
+<a href="../../docs/specs/modele.md" target="_blank" rel="noopener noreferrer" aria-label="docs/specs/modele.md" tabindex="0"><title>docs/specs/modele.md</title>
+<rect x="519" y="472.5" width="212" height="31" rx="6" fill="#d9eee3" class="node"/>
+<g transform="translate(533.31 488) scale(0.92)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="549.31" y="493.214" font-family="Consolas, 'Courier New', monospace" font-size="15.8" font-weight="700" fill="#123d3e" text-anchor="start" textLength="175.38" lengthAdjust="spacingAndGlyphs">docs/specs/modele.md</text>
+</a>
+<text x="738" y="493" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#465e5d" text-anchor="start" >si utile</text>
+<a href="../../.agents/skills/add-uv-package/SKILL.md" target="_blank" rel="noopener noreferrer" aria-label="Skill add-uv-package" tabindex="0"><title>Skill add-uv-package</title>
+<rect x="308" y="526" width="183" height="36" rx="18" fill="#ffe1c8" class="node"/>
+<path transform="translate(329.455 544) scale(0.91)" d="M0 -10 L2.1 -3.5 L7 -7 L3.5 -2 L10 0 L3.5 2 L7 7 L2.1 3.5 L0 10 L-2.1 3.5 L-7 7 L-3.5 2 L-10 0 L-3.5 -2 L-7 -7 L-2.1 -3.5 Z" fill="#a73f22"/>
+<text x="345.455" y="549.61" font-family="Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#a73f22" text-anchor="start" textLength="132.09" lengthAdjust="spacingAndGlyphs">add-uv-package</text>
+</a>
+<path d="M502 544 L518 544" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../docs/architecture/python.md" target="_blank" rel="noopener noreferrer" aria-label="docs/architecture/python.md" tabindex="0"><title>docs/architecture/python.md</title>
+<rect x="529" y="526" width="278" height="36" rx="6" fill="#d9eee3" class="node"/>
+<g transform="translate(544.12 544) scale(0.92)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="560.12" y="549.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#123d3e" text-anchor="start" textLength="239.76" lengthAdjust="spacingAndGlyphs">docs/architecture/python.md</text>
+</a>
+<a href="../../.agents/skills/change-api/SKILL.md" target="_blank" rel="noopener noreferrer" aria-label="Skill change-api" tabindex="0"><title>Skill change-api</title>
+<rect x="308" y="586" width="153" height="36" rx="18" fill="#ffe1c8" class="node"/>
+<path transform="translate(333.325 604) scale(0.91)" d="M0 -10 L2.1 -3.5 L7 -7 L3.5 -2 L10 0 L3.5 2 L7 7 L2.1 3.5 L0 10 L-2.1 3.5 L-7 7 L-3.5 2 L-10 0 L-3.5 -2 L-7 -7 L-2.1 -3.5 Z" fill="#a73f22"/>
+<text x="349.325" y="609.61" font-family="Consolas, 'Courier New', monospace" font-size="17" font-weight="700" fill="#a73f22" text-anchor="start" textLength="94.35" lengthAdjust="spacingAndGlyphs">change-api</text>
+</a>
+<path d="M472 604 L518 604" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../docs/architecture/http.md" target="_blank" rel="noopener noreferrer" aria-label="docs/architecture/http.md" tabindex="0"><title>docs/architecture/http.md</title>
+<rect x="529" y="586" width="278" height="36" rx="6" fill="#d9eee3" class="node"/>
+<g transform="translate(553 604) scale(0.92)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="569" y="609.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#123d3e" text-anchor="start" textLength="222.00" lengthAdjust="spacingAndGlyphs">docs/architecture/http.md</text>
+</a>
+<a href="../../docs/architecture/web.md" target="_blank" rel="noopener noreferrer" aria-label="docs/architecture/web.md" tabindex="0"><title>docs/architecture/web.md</title>
+<rect x="308" y="646" width="256" height="36" rx="6" fill="#d9eee3" class="node"/>
+<g transform="translate(325.44 664) scale(0.92)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="341.44" y="669.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#123d3e" text-anchor="start" textLength="213.12" lengthAdjust="spacingAndGlyphs">docs/architecture/web.md</text>
+</a>
+<path d="M574 664 L600 664" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="614" y="670" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#143538" text-anchor="start" >Maquette si nécessaire</text>
+<text x="309" y="730" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#143538" text-anchor="start" >Code et test associés</text>
+<path d="M487 724 L521 724" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="536" y="730" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#143538" text-anchor="start" >Reproduire puis tester le correctif</text>
+<path d="M28 764H812" fill="none" stroke="#d9cdb7" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="29" y="805" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#143538" text-anchor="start">Quels contrôles lancer ?</text>
+<rect x="27" y="824" width="786" height="54" rx="7" fill="#f6e5c4" />
+<text x="43" y="857" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#143538" text-anchor="start">À chaque livraison</text>
+<path d="M213 851H250" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../scripts/check.py" target="_blank" rel="noopener noreferrer" aria-label="scripts/check.py" tabindex="0"><title>scripts/check.py</title>
+<rect x="260" y="833" width="210" height="36" rx="6" fill="#fffdf8" class="node"/>
+<g transform="translate(282.92 851) scale(0.90)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="376" y="856.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#123d3e" text-anchor="middle">scripts/check.py</text>
+</a>
+<text x="491" y="857" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" fill="#143538" text-anchor="start">Contrôles automatiques de la CI</text>
+<text x="34" y="922" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#143538" text-anchor="start">Après une modification</text>
+<path d="M239 916H303" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../docs/AUDITS.md" target="_blank" rel="noopener noreferrer" aria-label="docs/AUDITS.md" tabindex="0"><title>docs/AUDITS.md</title>
+<rect x="313" y="895" width="214" height="42" rx="6" fill="#123d3e" class="node"/>
+<g transform="translate(339.14 916) scale(0.90)" fill="none" stroke="#fffdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="431" y="921.94" font-family="Consolas, 'Courier New', monospace" font-size="18" font-weight="700" fill="#fffdf8" text-anchor="middle">docs/AUDITS.md</text>
+</a>
+<path d="M561 916H537" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../.agents/skills/audit-change/SKILL.md" target="_blank" rel="noopener noreferrer" aria-label="Skill audit-change" tabindex="0"><title>.agents/skills/audit-change/SKILL.md</title>
+<rect x="571" y="898" width="160" height="36" rx="18" fill="#ffe1c8" class="node"/>
+<path transform="translate(588.44 916) scale(0.91)" d="M0 -10 L2.1 -3.5 L7 -7 L3.5 -2 L10 0 L3.5 2 L7 7 L2.1 3.5 L0 10 L-2.1 3.5 L-7 7 L-3.5 2 L-10 0 L-3.5 -2 L-7 -7 L-2.1 -3.5 Z" fill="#a73f22"/>
+<text x="662" y="921.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#a73f22" text-anchor="middle">audit-change</text>
+</a>
+<text x="738" y="921" font-family="Arial, Helvetica, sans-serif" font-size="14.8" font-weight="700" fill="#143538" text-anchor="start">Audit ciblé</text>
+<path d="M420 937V949H126Q119 949 119 956V962" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M420 937V949H326Q319 949 319 956V962" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M420 937V949H514Q521 949 521 956V962" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M420 937V949H714Q721 949 721 956V962" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="120" y="985" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">Calcul</text>
+<a href="../../docs/audits/science.md" target="_blank" rel="noopener noreferrer" aria-label="science.md" tabindex="0"><title>docs/audits/science.md</title>
+<rect x="28" y="995" width="184" height="36" rx="6" fill="#d8eee4" class="node"/>
+<g transform="translate(67.2 1013) scale(0.90)" fill="none" stroke="#143538" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="131" y="1018.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">science.md</text>
+</a>
+<text x="320" y="985" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">API</text>
+<a href="../../docs/audits/contrats.md" target="_blank" rel="noopener noreferrer" aria-label="contrats.md" tabindex="0"><title>docs/audits/contrats.md</title>
+<rect x="228" y="995" width="184" height="36" rx="6" fill="#d8eee4" class="node"/>
+<g transform="translate(262.32 1013) scale(0.90)" fill="none" stroke="#143538" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="331" y="1018.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">contrats.md</text>
+</a>
+<text x="520" y="985" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">Interface</text>
+<a href="../../docs/audits/interface.md" target="_blank" rel="noopener noreferrer" aria-label="interface.md" tabindex="0"><title>docs/audits/interface.md</title>
+<rect x="428" y="995" width="184" height="36" rx="6" fill="#d8eee4" class="node"/>
+<g transform="translate(457.44 1013) scale(0.90)" fill="none" stroke="#143538" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="531" y="1018.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">interface.md</text>
+</a>
+<text x="720" y="985" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">Publication</text>
+<a href="../../docs/audits/publication.md" target="_blank" rel="noopener noreferrer" aria-label="publication.md" tabindex="0"><title>docs/audits/publication.md</title>
+<rect x="628" y="995" width="184" height="36" rx="6" fill="#d8eee4" class="node"/>
+<g transform="translate(647.6800000000001 1013) scale(0.90)" fill="none" stroke="#143538" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="731" y="1018.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">publication.md</text>
+</a>
+<path d="M28 1052H812" fill="none" stroke="#d9cdb7" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="30" y="1088" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" fill="#143538" text-anchor="start">Auditer le projet dans la durée</text>
+<text x="810" y="1087" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#465e5d" text-anchor="end">Même sans modification récente</text>
+<text x="30" y="1126" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#143538" text-anchor="start">Sur demande</text>
+<path d="M151 1120H178" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../.agents/skills/audit-change/SKILL.md" target="_blank" rel="noopener noreferrer" aria-label="Skill audit-change" tabindex="0"><title>.agents/skills/audit-change/SKILL.md</title>
+<rect x="188" y="1102" width="163" height="36" rx="18" fill="#ffe1c8" class="node"/>
+<path transform="translate(206.94 1120) scale(0.91)" d="M0 -10 L2.1 -3.5 L7 -7 L3.5 -2 L10 0 L3.5 2 L7 7 L2.1 3.5 L0 10 L-2.1 3.5 L-7 7 L-3.5 2 L-10 0 L-3.5 -2 L-7 -7 L-2.1 -3.5 Z" fill="#a73f22"/>
+<text x="280.5" y="1125.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#a73f22" text-anchor="middle">audit-change</text>
+</a>
+<path d="M362 1120H396" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<a href="../../docs/AUDITS.md" target="_blank" rel="noopener noreferrer" aria-label="docs/AUDITS.md" tabindex="0"><title>docs/AUDITS.md</title>
+<rect x="406" y="1102" width="200" height="36" rx="6" fill="#123d3e" class="node"/>
+<g transform="translate(433.68 1120) scale(0.90)" fill="none" stroke="#fffdf8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="517" y="1125.28" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#fffdf8" text-anchor="middle">docs/AUDITS.md</text>
+</a>
+<text x="620" y="1126" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#143538" text-anchor="start">Choisir les fiches utiles</text>
+<path d="M506 1139V1152H160Q153 1152 153 1159V1164" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M506 1139V1152H427Q420 1152 420 1159V1164" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<path d="M506 1139V1152H680Q687 1152 687 1159V1164" fill="none" stroke="#366761" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#pnfileto)"/>
+<text x="153" y="1186" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">Un risque précis</text>
+<a href="../../docs/audits/catalogue.md" target="_blank" rel="noopener noreferrer" aria-label="catalogue.md" tabindex="0"><title>docs/audits/catalogue.md</title>
+<rect x="28" y="1196" width="250" height="35" rx="6" fill="#d8eee4" class="node"/>
+<g transform="translate(90.44 1213.5) scale(0.90)" fill="none" stroke="#143538" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="164" y="1218.78" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">catalogue.md</text>
+</a>
+<text x="420" y="1186" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">Un bilan de santé</text>
+<a href="../../docs/audits/transversal.md" target="_blank" rel="noopener noreferrer" aria-label="transversal.md" tabindex="0"><title>docs/audits/transversal.md</title>
+<rect x="295" y="1196" width="250" height="35" rx="6" fill="#d8eee4" class="node"/>
+<g transform="translate(347.68 1213.5) scale(0.90)" fill="none" stroke="#143538" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="431" y="1218.78" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">transversal.md</text>
+</a>
+<text x="687" y="1186" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">Les six personas</text>
+<a href="../../docs/audits/personas/README.md" target="_blank" rel="noopener noreferrer" aria-label="personas/" tabindex="0"><title>docs/audits/personas/README.md</title>
+<rect x="562" y="1196" width="250" height="35" rx="6" fill="#d8eee4" class="node"/>
+<g transform="translate(639.08 1213.5) scale(0.90)" fill="none" stroke="#143538" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="698" y="1218.78" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#143538" text-anchor="middle">personas/</text>
+</a>
+<rect x="27" y="1250" width="786" height="51" rx="7" fill="#123d3e" />
+<text x="42" y="1281" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#ffce7e" text-anchor="start">Modèle</text>
+<a href="../../docs/audits/rapport.md" target="_blank" rel="noopener noreferrer" aria-label="rapport.md" tabindex="0"><title>docs/audits/rapport.md</title>
+<rect x="123" y="1259" width="151" height="33" rx="6" fill="#fffdf8" class="node"/>
+<g transform="translate(145.7 1275.5) scale(0.90)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="209.5" y="1280.78" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#123d3e" text-anchor="middle">rapport.md</text>
+</a>
+<text x="287" y="1281" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#fffdf8" text-anchor="start">Rapport local</text>
+<text x="450" y="1281" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#fffdf8" text-anchor="start">Actions à suivre</text>
+<path d="M588 1276H643" fill="none" stroke="#d9cdb7" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M644 1276l-7 -4v8Z" fill="#fffdf8"/>
+<a href="../../TODO.md" target="_blank" rel="noopener noreferrer" aria-label="TODO.md" tabindex="0"><title>TODO.md</title>
+<rect x="658" y="1259" width="139" height="33" rx="6" fill="#fffdf8" class="node"/>
+<g transform="translate(689.34 1275.5) scale(0.90)" fill="none" stroke="#123d3e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-6.5 -8.5 H1.5 L6.5 -3.5 V8.5 H-6.5 Z M1.5 -8.5 V-3.5 H6.5 M-3 0H3 M-3 4H1.5"/></g>
+<text x="738.5" y="1280.78" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" fill="#123d3e" text-anchor="middle">TODO.md</text>
+</a>
+</svg>
