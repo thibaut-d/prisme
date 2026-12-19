@@ -46,7 +46,7 @@ Un agent peut réussir chacune des tâches que je lui confie et laisser derrièr
 
 **Comment un agent peut-il reprendre le travail d’un autre sans avoir accès à nos conversations précédentes ?**
 
-C’est la question qui m’a conduit à créer [Prisme](https://github.com/thibaut-d/template), un modèle de dépôt GitHub pour démarrer un projet avec Claude Code ou Codex. J’y conserve, à côté du code, des fichiers Markdown qui expliquent comment le projet est organisé, pourquoi on a fait certains choix et où en est le travail.
+C’est la question qui m’a conduit à créer [Prisme](https://github.com/thibaut-d/prisme), un modèle de dépôt GitHub pour démarrer un projet avec Claude Code ou Codex. J’y conserve, à côté du code, des fichiers Markdown qui expliquent comment le projet est organisé, pourquoi on a fait certains choix et où en est le travail.
 
 ### Pourquoi je consacre des tokens à la documentation
 
@@ -168,7 +168,7 @@ Je réserve la [mémoire personnelle de Claude Code et de Codex](docs/agents.md)
 
 C’est à la session suivante que je juge si cette organisation fonctionne. Est-ce que je peux changer d’agent et reprendre le travail là où on s’était arrêté, sans avoir à raconter toute l’histoire du projet ?
 
-[Prisme est disponible sur GitHub](https://github.com/thibaut-d/template) sous licence MIT. On peut en créer une copie avec **Use this template** et adapter le squelette de l’application aux besoins du projet.
+[Prisme est disponible sur GitHub](https://github.com/thibaut-d/prisme) sous licence MIT. On peut en créer une copie avec **Use this template** et adapter le squelette de l’application aux besoins du projet.
 
 ## Lancer le projet
 
