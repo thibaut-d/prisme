@@ -120,16 +120,20 @@ Les tests automatiques apportent une partie de la réponse. Pour le reste, je m�
 
 Si je sais ce que je cherche, je choisis un [contrôle spécialisé](docs/audits/catalogue.md). La fiche indique où regarder, comment vérifier le problème et dans quels cas ce qui paraît suspect est en fait justifié.
 
-Une seule skill, [audit-change](.agents/skills/audit-change/SKILL.md), explique comment mener ces revues. L’agent ouvre les fiches dont il a besoin. Je peux ainsi enrichir la bibliothèque d’audits sans imposer sa lecture à chaque session.
+Une seule skill, [audit-change](.agents/skills/audit-change/SKILL.md), guide ces revues. L’agent ouvre uniquement les fiches utiles à sa tâche. Les [six personas](docs/audits/personas/README.md) décrivent des rôles que peuvent tenir des humains ou des agents de code IA, de la première relecture d’un module au diagnostic d’une panne.
 
-### Mes quatre priorités pour les audits
+### Quelques questions pour guider un audit
 
-Chacun des [six personas](docs/audits/personas/README.md) représente un rôle que peut tenir un humain ou un agent de code IA, de la première relecture d’un module au diagnostic d’une panne.
+Je choisis les questions en fonction de ce qui risque de mal tourner. Pour chacune, je demande à l’agent de montrer sur quoi il fonde sa réponse.
 
-- **[Supprimer les abstractions inutiles](docs/audits/qualite/abstractions.md#couches).** Quand il faut traverser plusieurs couches pour atteindre une règle, je demande ce que chacune apporte. Si une couche ne fait que transmettre les mêmes arguments, que perdrait-on en la supprimant ?
-- **[Faciliter la maintenance](docs/audits/qualite/couplage.md#modification).** Peut-on modifier une règle à un seul endroit, identifier les composants concernés et retrouver les tests qui vérifient son comportement ?
-- **[Aider les agents à retrouver le code](docs/audits/qualite/lisibilite.md#noms).** Je pars d’un terme de la spécification et je le cherche avec `git grep`. Est-ce que je retrouve la règle et ses tests, ou faut-il déjà connaître le vocabulaire propre à chaque module ?
-- **[Vérifier le passage à l’échelle](docs/audits/fiabilite/ressources.md#volume).** Quand le volume de données double, que deviennent le temps de calcul et la mémoire utilisée ? Je compare les mesures aux ressources disponibles et au délai attendu en production.
+- **[Justesse des résultats](docs/audits/science.md).** Le résultat affiché reste-t-il conforme à une référence indépendante, même après les conversions et les arrondis ?
+- **[Utilité des tests](docs/audits/fiabilite/tests.md#assertions).** Si l’on introduit volontairement une erreur dans une copie du code, quel test échoue et pourquoi ?
+- **[Simplicité de l’architecture](docs/audits/qualite/abstractions.md#couches).** Quand plusieurs couches se contentent de transmettre les mêmes arguments, que perdrait-on en les supprimant ?
+- **[Maintenance](docs/audits/qualite/couplage.md#modification).** Peut-on modifier une règle à un seul endroit et identifier les composants qui en dépendent ?
+- **[Recherche dans le code](docs/audits/qualite/coherence.md#accueil).** Un agent qui découvre le projet peut-il retrouver une règle et ses tests avec `git grep` en utilisant les mots de la spécification ?
+- **[Compatibilité](docs/audits/contrats.md).** Après une modification de l’API, les clients déjà déployés savent-ils toujours interpréter les réponses et les erreurs ?
+- **[Erreurs silencieuses](docs/audits/fiabilite/erreurs.md#silence).** Si une étape échoue, peut-on distinguer cet échec d’un traitement réussi qui n’a trouvé aucun résultat ?
+- **[Passage à l’échelle](docs/audits/fiabilite/ressources.md#volume).** Quand le volume de données double, comment évoluent le temps de calcul et la mémoire utilisée ?
 
 ### Comment les constats rejoignent le TODO
 
