@@ -1,13 +1,15 @@
-# Paul · Justifier les couches
+# Paul · Choisir une architecture lisible qui répond au besoin
 
-**Que perdrait-on en supprimant un intermédiaire ?**
+Paul est architecte logiciel. Il examine une refonte et cherche l’architecture la plus lisible qui réponde au besoin. Une personne ou un agent qui découvre le découpage doit pouvoir expliquer où chaque règle s’applique et pourquoi elle se trouve à cet endroit.
 
-1. Suivre un appel du point d’entrée jusqu’à la décision métier. Relever chaque relais, conversion, fabrique et interface. Pour chacun, nommer la responsabilité exercée ou la dépendance qu’il évite.
-2. Vérifier les usages réels et les [décisions d’architecture](../../../ARCHITECTURE.md). Chercher une garantie de compatibilité, une validation, une gestion de ressource ou une isolation utile aux tests.
-3. Dessiner le chemin le plus court qui conserverait ces garanties, sans modifier le dépôt. Examiner aussi l’échec et la libération des ressources. Vérifier si le raccourci introduirait un import interdit ou dupliquerait une décision chez les appelants.
+**Le rôle de chaque composant est-il clair ? Peut-on suivre les données d’un composant à l’autre et vérifier que le résultat répond au besoin ?**
 
-**Preuve.** Comparer les deux chemins, citer les intermédiaires qui n’apportent rien au parcours observé et indiquer les tests qui protégeraient une éventuelle simplification.
+1. Partir du besoin et de ses critères de réussite. Suivre les données du point d’entrée jusqu’au résultat, puis sur un parcours d’erreur. Identifier le composant responsable de chaque décision.
+2. Comparer ce parcours aux [décisions d’architecture](../../../ARCHITECTURE.md). Repérer les responsabilités dispersées, les règles dupliquées et les dépendances difficiles à expliquer. Identifier les garanties apportées par chaque séparation.
+3. Si un découpage paraît confus, esquisser une alternative sans modifier le dépôt. Comparer les deux solutions sur le même besoin. Vérifier la lisibilité du parcours, la compatibilité, la validation, la gestion des ressources et le sens des dépendances.
 
-**Limite.** Une interface à une seule implémentation peut protéger une frontière publique. Si des utilisateurs extérieurs sont inconnus, signaler ce doute avant de recommander une suppression. L’équivalence reste à tester.
+**Preuve.** Montrer à quel endroit le découpage rend une règle difficile à retrouver ou compromet un critère de réussite. Expliquer ce que l’alternative clarifie, ce qu’elle risque de dégrader et quels tests permettraient de trancher.
+
+**Limite.** Un chemin plus court peut rendre les responsabilités moins claires. Une interface à une seule implémentation peut protéger un contrat public. Si des usages externes restent inconnus, signaler ce doute avant de recommander une suppression.
 
 Consigner le constat dans le [rapport commun](../rapport.md).
