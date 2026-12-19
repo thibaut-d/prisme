@@ -51,6 +51,12 @@ Pour vérifier la compatibilité d’un serveur déjà lancé sur le port 8000, 
 uv run --locked pytest apps/api/tests/test_api.py --prisme-url=http://127.0.0.1:8000
 ```
 
+## Auditer le projet
+
+Le [catalogue](docs/AUDITS.md) distingue les contrôles automatiques, les revues ciblées et les audits de fond, même sans changement récent. La compétence [audit-change](.agents/skills/audit-change/SKILL.md) permet de sélectionner un contrôle précis ou de croiser [six points de vue](docs/audits/personas/README.md).
+
+Pour commencer, demandez à votre agent « Fais une revue en lecture seule de la maintenabilité de ce module avec Sophie » ou « Lance un audit transversal avec suivi sur ce paquet ». Le [rapport et les actions](docs/audits/rapport.md) restent séparés pour que les preuves détaillées restent locales et les corrections faciles à reprendre.
+
 ## Essayer Kubernetes
 
 Avec Docker, k3d et kubectl, `uv run python scripts/local.py up` construit et teste les deux images sur K3s. Ouvrez [Prisme sur le port 8080](http://127.0.0.1:8080/). La commande `uv run python scripts/local.py down` supprime le cluster de ce dossier. Consultez le [guide de déploiement](docs/architecture/deploiement.md) pour les prérequis, les ports et les limites.

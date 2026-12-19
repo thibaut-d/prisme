@@ -25,3 +25,5 @@ Rendre visibles le chargement, l’absence de données, l’échec et la reprise
 ## Relecture
 
 Une modification doit expliquer la règle métier, avoir une vérification susceptible d’échouer avant la correction et laisser un seul chemin de référence. Une extraction améliore la compréhension si elle nomme une responsabilité ou isole une dépendance. Pour choisir les contrôles utiles, consulter [les audits](AUDITS.md).
+
+Après une refactorisation, revoir aussi les [abstractions](audits/qualite/abstractions.md) et le [code devenu inutile](audits/qualite/code-inutile.md) autour du changement. Si un défaut se répète, ajouter un test de régression quand la règle est automatisable. Pour une décision qui dépend du contexte, compléter la [fiche spécialisée](audits/catalogue.md) avec le signal, le cas légitime à écarter et la preuve à recueillir.

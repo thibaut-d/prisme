@@ -1,12 +1,15 @@
 ---
 name: audit-change
-description: Auditer un changement, vérifier une livraison annoncée ou évaluer l’impact d’une correction sur des résultats existants, avec des preuves reproductibles.
+description: Auditer une modification, une livraison ou des résultats antérieurs. Examiner aussi un module ou un dépôt sans diff, par contrôle spécialisé, par persona ou en revue transversale.
 ---
 
-# Faire une revue ciblée
+# Conduire un audit
 
-1. Choisir la question et les contrôles utiles dans `docs/AUDITS.md`. Pour un diff, relever la base commune, le sommet et les consommateurs touchés. Pour une livraison, partir du critère promis. Pour des résultats antérieurs, identifier les versions et les objets concernés.
-2. Déterminer ce qui devrait être examiné à partir d’une source indépendante, par exemple le verrou, les entrées reçues ou le contrat du lecteur. Comparer à ce que l’outil a réellement parcouru. Une cible manquante rend la conclusion incomplète.
-3. Chercher un contre-exemple reproductible par une commande sans effet externe. Distinguer la régression introduite du défaut antérieur. Pour une revue seule, laisser le dépôt intact et ne créer aucun ticket.
-4. Classer les constats confirmés par gravité. Donner le fichier et la ligne, le scénario, le résultat et l’impact. Présenter séparément la correction proposée, ses risques et le test qui la vérifierait. Expurger les preuves.
-5. Conclure avec la révision, les commandes, les cibles examinées et les omissions. Si rien n’a été trouvé, le dire en délimitant la portée du résultat.
+Lire `docs/AUDITS.md` depuis la racine. Respecter le périmètre demandé et n’ouvrir que les fiches pertinentes.
+
+1. Identifier la question. Pour un changement, relever la base commune, le sommet et les consommateurs affectés. Pour une livraison, partir du critère promis. Pour des résultats antérieurs, identifier les versions et les objets concernés.
+2. Pour une question précise, sélectionner le contrôle dans `docs/audits/catalogue.md`. Si la demande nomme des personas, se limiter aux regards choisis dans `docs/audits/personas/README.md`. Pour un bilan général, suivre `docs/audits/transversal.md` avec les six personas. Ne pas réduire un audit de module aux fichiers récemment modifiés.
+3. Établir la liste des cibles attendues indépendamment de l’outil de contrôle. Comparer aux cibles réellement examinées. Chercher un contre-exemple reproductible sans effet externe. Signaler toute couverture incomplète et distinguer un défaut antérieur d’une régression démontrée.
+4. Suivre `docs/audits/rapport.md` pour consolider les constats, leur gravité, les preuves expurgées et les suites. Comparer les passes de périmètre comparable. Séparer le diagnostic de la correction proposée, de ses risques et du test à rejouer.
+
+Pour une revue seule, restituer le rapport et les actions dans la réponse sans écrire dans le dépôt. Pour un audit, le suivi est inclus par défaut. Conserver le rapport local et actualiser les tâches ouvertes. Ne pas corriger le code, créer de ticket externe ou publier au seul motif qu’un audit est demandé.

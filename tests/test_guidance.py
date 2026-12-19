@@ -1,6 +1,7 @@
 """Check guidance that must remain usable in a fresh checkout."""
 
 import re
+from collections.abc import Iterator
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -28,14 +29,40 @@ def test_skill_catalogs_match() -> None:
         )
 
 
+def local_links(page: Path) -> Iterator[tuple[Path, str]]:
+    for link in re.findall(r"\]\(([^ )]+)\)", page.read_text(encoding="utf-8")):
+        url = urlsplit(link)
+        if not url.scheme and url.path:
+            yield (page.parent / unquote(url.path)).resolve(), unquote(url.fragment)
+
+
 def test_local_markdown_links() -> None:
     pages = list(ROOT.glob("*.md"))
     for folder in ("docs", "todo", ".agents", ".claude/skills", ".github"):
         pages.extend((ROOT / folder).rglob("*.md"))
     for page in pages:
-        for link in re.findall(r"\]\(([^ )]+)\)", page.read_text(encoding="utf-8")):
-            url = urlsplit(link)
-            if url.scheme or not url.path:
+        for target, _ in local_links(page):
+            assert target.is_relative_to(ROOT) and target.exists(), f"{page}: {target}"
+
+
+def test_audit_guides_are_reachable() -> None:
+    """Follow the links an agent can discover, including specialist control IDs."""
+    folder = ROOT / "docs/audits"
+    pending = [ROOT / "docs/AUDITS.md"]
+    seen: set[Path] = set()
+    while pending:
+        page = pending.pop()
+        if page in seen:
+            continue
+        seen.add(page)
+        for target, anchor in local_links(page):
+            if not target.is_relative_to(folder) or target.suffix != ".md":
                 continue
-            target = (page.parent / unquote(url.path)).resolve()
-            assert target.is_relative_to(ROOT) and target.exists(), f"{page}: {link}"
+            pending.append(target)
+            if anchor:
+                # Each specialist control uses an ASCII heading as a stable ID.
+                lines = target.read_text(encoding="utf-8").splitlines()
+                assert lines.count(f"## {anchor.upper()}") == 1, f"{page}: {target}#{anchor}"
+
+    unreachable = set(folder.rglob("*.md")) - seen
+    assert not unreachable, f"Link these guides from the audit catalog: {unreachable}"
