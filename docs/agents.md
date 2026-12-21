@@ -28,6 +28,40 @@ uv run pytest tests/test_guidance.py
 
 En cas de retrait, supprimer explicitement les deux fiches correspondantes. Le script ne supprime aucun fichier. Les tests comparent les deux catalogues. Pour tester la qualité d’une compétence, donner à une session neuve une tâche concrète et une autre qui ne devrait pas l’activer. Inspecter le résultat, les commandes réellement utilisées et les fichiers modifiés.
 
+## CodeGraph
+
+[CodeGraph](https://github.com/colbymchenry/codegraph) construit un index local des symboles et de leurs relations. Pendant une [planification](../.agents/skills/plan-change/SKILL.md) ou un [audit](../.agents/skills/audit-change/SKILL.md), il peut aider à remonter d’une fonction à ses appelants indirects. Si le consommateur et son test sont déjà connus, les lire directement.
+
+### Activer la CLI sur son poste
+
+L’activation est un choix de la personne qui utilise le dépôt. Les agents ne doivent ni installer l’outil ni créer d’index de leur propre initiative. Prisme n’en a besoin ni pour démarrer ni pour exécuter la CI.
+
+Vérifier le périmètre à indexer et les exclusions avant de lancer ces commandes à la racine du projet. Elles installent la CLI sur le poste puis créent un index dans ce répertoire de travail. Aucun serveur MCP ni changement des réglages de Codex ou Claude Code n’est nécessaire.
+
+```sh
+npm install --global --ignore-scripts @colbymchenry/codegraph@1.6.7
+codegraph init --local-only
+codegraph status --strict
+```
+
+Le dossier `.codegraph/` est ignoré par Git. Ne pas le partager entre répertoires de travail. Les extraits qu’un agent consulte peuvent être transmis à son fournisseur de modèle.
+
+### Suivre un appel
+
+Si la CLI et l’index sont disponibles, vérifier `codegraph status --strict` avant la recherche, notamment après un changement de branche. Préciser le fichier de définition pour distinguer les homonymes.
+
+```sh
+codegraph impact _validate_precision -f apps/api/src/prisme_api/main.py
+```
+
+Dans le squelette initial, le résultat doit inclure `compute_mean`. Ouvrir [la fonction](../apps/api/src/prisme_api/main.py) pour vérifier l’appel. Si une fonction intermédiaire masque un appelant, relancer sur cette fonction ou ajouter `-d 3` pour explorer un niveau de plus.
+
+Sans outil, si le contrôle échoue ou si les résultats sont incomplets, rechercher chaque nom à son tour avec `git grep -n -w _validate_precision -- '*.py'`. Examiner aussi les fichiers nouveaux non suivis par Git. Pour franchir une frontière HTTP, suivre le [contrat](architecture/http.md) jusqu’au client. Vérifier séparément les registres et la configuration. Un lien ne prouve ni l’exécution ni la couverture par un test.
+
+### Actualiser ou retirer l’index
+
+Si l’index est périmé, son propriétaire peut lancer `codegraph sync`, puis `codegraph status --strict`. En revue seule, laisser les fichiers intacts et poursuivre avec les sources. Pour désactiver le graphe dans ce projet, `codegraph uninit` supprime le dossier local `.codegraph/`. La CLI reste disponible pour les autres projets.
+
 ## Demander un audit
 
 La même compétence traite un changement récent, un sous-ensemble stable du dépôt ou une revue complète. Indiquer la zone et le mode de restitution après `$audit-change` avec Codex ou `/audit-change` avec Claude Code.

@@ -34,3 +34,4 @@ AGENTS.override.md
 .claude/worktrees/
 .claude/agent-memory*/
 .codex/
+.codegraph/

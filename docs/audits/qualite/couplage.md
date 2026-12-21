@@ -18,4 +18,6 @@ Repérer les imports conditionnels avec `git grep -n -w TYPE_CHECKING -- '*.py'`
 
 **Une modification locale peut-elle casser un usage distant ?** Sur un changement réel ou envisagé, lister les consommateurs prévisibles depuis l’API publique. Chercher ensuite le nom dans les configurations, les registres et les scripts. Vérifier également l’héritage et les fichiers générés. Relever les dépendances cachées par une convention de nommage ou une logique dispersée.
 
+Pour remonter une chaîne d’appels, suivre les symboles avec `git grep` ou consulter [CodeGraph](../../agents.md#codegraph) si un index à jour est disponible. Recouper les chemins obtenus avec la liste initiale. Vérifier les écarts dans les sources avant de conclure.
+
 Pour chaque usage oublié, retrouver le test qui le protège ou décrire l’appel qui échouerait. Distinguer une convention documentée et contrôlée d’un lien que l’agent ne peut découvrir qu’en explorant les sources.

@@ -56,6 +56,8 @@ Au début de chaque session, je demande à l’agent de lire les fichiers Markdo
 
 Avec une documentation à jour, l’agent sait déjà où chercher et comment les modules s’articulent. Il fait moins de recherches et les cible mieux. Il peut ainsi concentrer sa lecture sur le code qu’il va modifier et sur les composants qui en dépendent.
 
+Quand plusieurs fonctions s’appellent en cascade, il reste parfois difficile de savoir jusqu’où une modification peut avoir des effets. Les agents peuvent alors utiliser [CodeGraph](docs/agents.md#codegraph) pour retrouver les appelants indirects, puis vérifier ces liens dans le code. L’outil est facultatif. Toutes les procédures restent utilisables avec `git grep` et les sources du dépôt.
+
 **La seconde économie se voit dans la durée.** Quand l’agent comprend les choix d’architecture, il sait où intégrer son travail et ce qu’il peut réutiliser. On limite ainsi les doublons et les incohérences qui, à force de s’accumuler, obligent parfois à réécrire des pans entiers du projet.
 
 ### Comment l’agent sait-il quels fichiers lire ?
